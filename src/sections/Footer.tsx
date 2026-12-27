@@ -1,14 +1,15 @@
 import Icon from "@/components/Icon";
 import { site, socials, navLinks } from "@/data/site";
 
-export default function Footer() {
+// `base` works as in Navbar: pages other than home pass "/".
+export default function Footer({ base = "" }: { base?: string }) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-white/5 bg-[#0c0c0c]">
       <div className="max-w-7xl mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="text-center md:text-left">
-          <a href="#top" className="font-display font-bold text-2xl text-white tracking-tight">
+          <a href={`${base}#top`} className="font-display font-bold text-2xl text-white tracking-tight">
             f-root<span className="text-violet-400">.</span>
           </a>
           <p className="text-sm text-gray-500 mt-2">
@@ -19,7 +20,7 @@ export default function Footer() {
         <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="text-sm text-gray-500 hover:text-white transition-colors">
+              <a href={base + link.href} className="text-sm text-gray-500 hover:text-white transition-colors">
                 {link.label}
               </a>
             </li>

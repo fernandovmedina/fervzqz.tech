@@ -86,7 +86,7 @@ export const projectMath: Record<string, { graph: GraphName; tex: string; note: 
   },
   "ccecin-erp": {
     graph: "sphere",
-    tex: String.raw`d = 2R\arcsin\sqrt{\sin^2\tfrac{\Delta\varphi}{2} + \cos\varphi_1\cos\varphi_2\sin^2\tfrac{\Delta\lambda}{2}}`,
+    tex: String.raw`\begin{aligned}a &= \sin^2\tfrac{\Delta\varphi}{2} + \cos\varphi_1\cos\varphi_2\sin^2\tfrac{\Delta\lambda}{2}\\ d &= 2R\arcsin\sqrt{a}\end{aligned}`,
     note: "Haversine formula: the distance between two GPS positions.",
   },
   "hermes-agent": {

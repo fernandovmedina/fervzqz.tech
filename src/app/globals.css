@@ -171,3 +171,12 @@ body {
 .math-formula .katex-display {
   margin: 0;
 }
+
+.project-formula {
+  font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+
+.project-formula .katex-display {
+  margin: 0;
+  text-align: left;
+}
