@@ -8,7 +8,7 @@ export const site = {
   github: "https://github.com/fernandovmedina",
   linkedin: "https://linkedin.com/in/fernando-vazquezmedina",
   instagram: "https://www.instagram.com/fernandovazquez.fv/",
-  cv: "/cv.pdf",
+  cv: "/fervzqz_cv.pdf",
   description:
     "Fernando Vazquez — backend-focused fullstack developer from Saltillo, Mexico. Go, TypeScript, Next.js, Astro, PostgreSQL, Docker and cloud infrastructure.",
 };
