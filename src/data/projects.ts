@@ -39,7 +39,7 @@ export const projects: Project[] = [
     image: "/projects/hermes-agent.svg",
     tag: "AI · In Progress",
     tech: ["Python", "Linux", "Docker", "GitHub Actions", "Cloudflare Tunnel", "MCP", "Claude Code", "Codex"],
-    href: "https://github.com/fernandovmedina",
+    href: "https://github.com/fernandovmedina/jarvis",
   },
   {
     id: "tindertec",
@@ -50,6 +50,7 @@ export const projects: Project[] = [
     image: "/projects/tindertec.svg",
     tag: "Product · Startup",
     tech: ["Flutter", "Next.js", "Supabase", "Stripe"],
+    href: "https://github.com/neurovix/tindertec-flutter",
   },
   {
     id: "netflix-clone",
@@ -60,7 +61,7 @@ export const projects: Project[] = [
     image: "/projects/netflix-clone.svg",
     tag: "Fullstack · ML",
     tech: ["Next.js", "TypeScript", "Go", "NGINX", "Docker", "PostgreSQL", "Supabase"],
-    href: "https://github.com/fernandovmedina",
+    href: "https://github.com/fernandovmedina/netflix-clone",
   },
   {
     id: "xray-diagnosis",
@@ -71,7 +72,7 @@ export const projects: Project[] = [
     image: "/projects/xray-diagnosis.svg",
     tag: "Machine Learning",
     tech: ["Python", "scikit-learn", "FastAPI", "Next.js", "pandas"],
-    href: "https://github.com/fernandovmedina",
+    href: "https://github.com/fernandovmedina/school-doctor-project",
   },
   {
     id: "car-advisor",
@@ -82,7 +83,7 @@ export const projects: Project[] = [
     image: "/projects/car-advisor.svg",
     tag: "Machine Learning",
     tech: ["Python", "FastAPI", "scikit-learn", "Next.js", "NumPy"],
-    href: "https://github.com/fernandovmedina",
+    href: "https://github.com/fernandovmedina/pdatascience",
   },
   {
     id: "logic-exercises",
@@ -93,7 +94,7 @@ export const projects: Project[] = [
     image: "/projects/logic-exercises.svg",
     tag: "Algorithms",
     tech: ["Python", "Algorithms", "Data Structures"],
-    href: "https://github.com/fernandovmedina",
+    href: "https://github.com/fernandovmedina/logic-exercises",
   },
   {
     id: "grandparents-app",
@@ -104,6 +105,6 @@ export const projects: Project[] = [
     image: "/projects/grandparents-app.svg",
     tag: "Mobile",
     tech: ["React Native", "JavaScript"],
-    href: "https://github.com/fernandovmedina",
+    href: "https://github.com/fernandovmedina/grandparents-app",
   },
 ];
