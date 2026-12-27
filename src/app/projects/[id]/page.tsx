@@ -5,6 +5,7 @@ import CommitPlot from "@/components/CommitPlot";
 import Formula from "@/components/Formula";
 import Icon from "@/components/Icon";
 import MathGraph from "@/components/MathGraph";
+import MathScene3D from "@/components/MathScene3D";
 import Navbar from "@/components/Navbar";
 import { projectMath } from "@/data/math";
 import { projects } from "@/data/projects";
@@ -49,10 +50,17 @@ export default async function ProjectPage({ params }: Props) {
         <header className="relative isolate overflow-hidden">
           {math && (
             <div aria-hidden="true" className="math-backdrop pointer-events-none absolute inset-0 -z-10">
-              <MathGraph
-                name={math.graph}
-                className="absolute w-[900px] max-w-none top-16 -right-72 opacity-20 md:w-[1000px] md:-right-40 md:opacity-60"
-              />
+              {"scene" in math ? (
+                <MathScene3D
+                  name={math.scene}
+                  className="absolute w-[900px] h-[680px] top-16 -right-72 opacity-30 md:w-[1150px] md:h-[800px] md:top-4 md:-right-64 md:opacity-80"
+                />
+              ) : (
+                <MathGraph
+                  name={math.graph}
+                  className="absolute w-[900px] max-w-none top-16 -right-72 opacity-20 md:w-[1000px] md:-right-40 md:opacity-60"
+                />
+              )}
             </div>
           )}
 

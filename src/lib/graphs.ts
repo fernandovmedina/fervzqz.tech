@@ -18,24 +18,6 @@ const range = (count: number) => Array.from({ length: count }, (_, i) => i);
 const sample = (from: number, to: number, steps: number, f: (t: number) => Point) =>
   range(steps + 1).map((i) => f(from + ((to - from) * i) / steps));
 
-/** Lorenz system, integrated with fourth-order Runge–Kutta. */
-function lorenz(): Layer[] {
-  const f = ([x, y, z]: number[]) => [10 * (y - x), x * (28 - z) - y, x * y - (8 / 3) * z];
-  const step = (p: number[], k: number[], h: number) => p.map((v, i) => v + k[i] * h);
-  const h = 0.014;
-  let p = [2, 3, 20];
-  const pts: Point[] = [];
-  for (let i = 0; i < 2100; i++) {
-    const k1 = f(p);
-    const k2 = f(step(p, k1, h / 2));
-    const k3 = f(step(p, k2, h / 2));
-    const k4 = f(step(p, k3, h));
-    p = p.map((v, j) => v + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
-    pts.push([500 + p[0] * 22, 690 - p[2] * 14]);
-  }
-  return [{ d: line(pts), kind: "main" }];
-}
-
 /** Partial sums of the Fourier series of a square wave. */
 function fourier(): Layer[] {
   const wave = (terms: number) =>
@@ -50,55 +32,6 @@ function fourier(): Layer[] {
     { d: "M0 350H1000M0 160H1000M0 540H1000M250 60V640M500 60V640M750 60V640", kind: "axis" },
     { d: wave(1) + wave(2) + wave(4), kind: "soft" },
     { d: wave(14), kind: "main" },
-  ];
-}
-
-/** Kepler orbit cut into sectors swept in equal times. */
-function kepler(): Layer[] {
-  const a = 400;
-  const e = 0.62;
-  const b = a * Math.sqrt(1 - e * e);
-  const at = (E: number): Point => [500 + a * Math.cos(E), 350 - b * Math.sin(E)];
-  const sun: Point = [500 + a * e, 350];
-  // Solve M = E - e sin E with Newton's method.
-  const solve = (M: number) => {
-    let E = M;
-    for (let i = 0; i < 30; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-    return E;
-  };
-  const stops = range(18).map((i) => at(solve((i / 18) * 2 * Math.PI)));
-  const others = [0.45, 0.7].map((s) =>
-    line(sample(0, 2 * Math.PI, 90, (E) => [sun[0] + s * (at(E)[0] - sun[0]), sun[1] + s * (at(E)[1] - sun[1])])),
-  );
-  return [
-    { d: stops.map((p) => line([sun, p])).join(""), kind: "axis" },
-    { d: others.join(""), kind: "soft" },
-    { d: line(sample(0, 2 * Math.PI, 160, at)), kind: "main" },
-    { d: stops.map(dot).join("") + dot(sun), kind: "dots" },
-  ];
-}
-
-/** Level curves of a quadratic loss and the path gradient descent takes down it. */
-function descent(): Layer[] {
-  const tilt = -0.45;
-  const place = (u: number, v: number): Point => [
-    500 + (u * Math.cos(tilt) - v * Math.sin(tilt)) * 100,
-    350 + (u * Math.sin(tilt) + v * Math.cos(tilt)) * 100,
-  ];
-  // L(u, v) = (0.6 u² + 6 v²) / 2, so ∇L = (0.6 u, 6 v)
-  const level = (c: number) =>
-    line(sample(0, 2 * Math.PI, 90, (t) => place(Math.sqrt((2 * c) / 0.6) * Math.cos(t), Math.sqrt((2 * c) / 6) * Math.sin(t))));
-  let [u, v] = [-4.3, 1.1];
-  const path: Point[] = [];
-  for (let i = 0; i < 26; i++) {
-    path.push(place(u, v));
-    u -= 0.29 * 0.6 * u;
-    v -= 0.29 * 6 * v;
-  }
-  return [
-    { d: [0.1, 0.45, 1.1, 2, 3.2, 4.8, 6.8, 9.2, 12].map(level).join(""), kind: "soft" },
-    { d: line(path), kind: "main" },
-    { d: path.map(dot).join(""), kind: "dots" },
   ];
 }
 
@@ -176,21 +109,6 @@ function tracks(): Layer[] {
   ];
 }
 
-/** Field lines of a dipole, r = C sin²θ. */
-function dipole(): Layer[] {
-  const loop = (c: number, side: number) =>
-    line(sample(0, Math.PI, 80, (t) => {
-      const r = c * Math.sin(t) ** 2;
-      return [500 + side * r * Math.sin(t), 350 - r * Math.cos(t)];
-    }));
-  const pair = (c: number) => loop(c, 1) + loop(c, -1);
-  return [
-    { d: "M500 20V680M0 350H1000", kind: "axis" },
-    { d: [90, 150, 320, 560, 860].map(pair).join(""), kind: "soft" },
-    { d: [220, 430].map(pair).join(""), kind: "main" },
-  ];
-}
-
 /** Streamlines from a source to a sink: arcs of circles through both points. */
 function flow(): Layer[] {
   const half = 330;
@@ -258,18 +176,7 @@ function logistic(): Layer[] {
   ];
 }
 
-/** Normal distributions with growing variance. */
-function gaussian(): Layer[] {
-  const curve = (s: number) =>
-    line(sample(-5, 5, 160, (x) => [500 + x * 100, 600 - (230 / s) * Math.exp((-x * x) / (2 * s * s))]));
-  return [
-    { d: "M0 600H1000M500 40V640M400 40V640M600 40V640", kind: "axis" },
-    { d: [0.45, 0.6, 1.3, 1.8, 2.6].map(curve).join(""), kind: "soft" },
-    { d: curve(0.85), kind: "main" },
-  ];
-}
-
-const builders = { lorenz, fourier, kepler, descent, primes, taylor, tracks, dipole, flow, sphere, logistic, gaussian };
+const builders = { fourier, primes, taylor, tracks, flow, sphere, logistic };
 
 export type GraphName = keyof typeof builders;
 

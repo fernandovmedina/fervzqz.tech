@@ -164,7 +164,7 @@ body {
 }
 
 .math-formula {
-  color: rgba(221, 214, 254, 0.42);
+  color: rgba(221, 214, 254, 0.55);
   font-size: 1.05rem;
 }
 
@@ -179,4 +179,30 @@ body {
 .project-formula .katex-display {
   margin: 0;
   text-align: left;
+}
+
+/* Formulas inclined in space (Formula.tsx) */
+.formula-tilt {
+  transform: perspective(600px) var(--tilt);
+  animation: formula-float 9s ease-in-out infinite alternate;
+}
+
+@keyframes formula-float {
+  from {
+    transform: perspective(600px) translateY(-5px) var(--tilt);
+  }
+  to {
+    transform: perspective(600px) translateY(5px) var(--tilt) rotateY(9deg) translateZ(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formula-tilt {
+    animation: none;
+  }
+}
+
+/* Soft edges, so no figure ends in a straight cut (MathScene3D.tsx) */
+.math-scene {
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }

@@ -1,19 +1,24 @@
-// Puts a mathematical figure and its formulas behind a section.
+// Puts mathematical figures and formulas behind a section.
 import Formula from "@/components/Formula";
 import MathGraph from "@/components/MathGraph";
+import MathScene3D from "@/components/MathScene3D";
+import type { SceneName } from "@/data/math";
 import { cn } from "@/lib/cn";
 import type { GraphName } from "@/lib/graphs";
 
 export type MathScene = {
+  /** Flat figure, and its position and size. */
   graph?: GraphName;
-  /** Position and size of the figure. */
   graphClass?: string;
-  formulas: { tex: string; className: string }[];
+  /** Animated 3D figures, with position, size and opacity. */
+  scenes?: { name: SceneName; className: string }[];
+  formulas: { tex: string; className: string; tilt?: string }[];
 };
 
 export default function MathBackdrop({
   graph,
   graphClass,
+  scenes = [],
   formulas,
   over = false,
   children,
@@ -26,8 +31,11 @@ export default function MathBackdrop({
     <div className="relative isolate overflow-hidden">
       <div aria-hidden="true" className={cn("math-backdrop pointer-events-none absolute inset-0 select-none", over ? "z-10" : "-z-10")}>
         {graph && <MathGraph name={graph} className={cn("absolute opacity-20 md:opacity-35", graphClass)} />}
+        {scenes.map((s) => (
+          <MathScene3D key={s.name} name={s.name} className={cn("absolute max-w-none", s.className)} />
+        ))}
         {formulas.map((f) => (
-          <Formula key={f.tex} tex={f.tex} className={cn("math-formula absolute", f.className)} />
+          <Formula key={f.tex} tex={f.tex} tilt={f.tilt} className={cn("math-formula absolute", f.className)} />
         ))}
       </div>
       {children}
