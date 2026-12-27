@@ -13,7 +13,8 @@ export type SceneName =
   | "landscape"
   | "bell"
   | "dct"
-  | "antenna";
+  | "antenna"
+  | "blackhole";
 
 // Formulas sit beside the centred headings, where there is room, and in the
 // space under a section. Small screens only keep the one at the bottom.
@@ -108,6 +109,15 @@ export const sectionMath = {
       { tex: String.raw`\begin{aligned}\nabla\cdot\mathbf E &= \rho/\varepsilon_0\\ \nabla\cdot\mathbf B &= 0\\ \nabla\times\mathbf E &= -\partial_t \mathbf B\\ \nabla\times\mathbf B &= \mu_0\mathbf J + \mu_0\varepsilon_0\,\partial_t\mathbf E\end{aligned}`, className: "hidden lg:block top-[28%] left-[5%]", tilt: leanLeft },
       { tex: String.raw`\langle x_b | e^{-i\hat H t/\hbar} | x_a \rangle = \int \mathcal D x\; e^{iS[x]/\hbar}`, className: "hidden lg:block top-[24%] right-[4%]", tilt: leanRight },
       { tex: String.raw`\left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}`, className: "hidden lg:block top-[50%] right-[5%]", tilt: slopeDown },
+    ],
+  },
+  notFound: {
+    scenes: [{ name: "blackhole", className: "w-[1000px] h-[760px] md:w-[1900px] md:h-[1100px] left-1/2 -translate-x-1/2 top-16 md:top-0 opacity-35 md:opacity-60" }],
+    formulas: [
+      { tex: String.raw`r_s = \frac{2GM}{c^2}`, className: "hidden lg:block top-28 left-[7%]", tilt: leanLeft },
+      { tex: String.raw`T_H = \frac{\hbar c^3}{8\pi G M k_B}`, className: "hidden lg:block top-28 right-[7%]", tilt: leanRight },
+      { tex: String.raw`\lim_{x \to 0^+} \frac{1}{x} = \infty`, className: "hidden min-[1400px]:block top-[52%] left-[5%]", tilt: slopeUp },
+      { tex: String.raw`\text{page} \in \varnothing`, className: "hidden min-[1400px]:block top-[54%] right-[7%]", tilt: slopeDown },
     ],
   },
 } satisfies Record<string, MathScene>;

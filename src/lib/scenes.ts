@@ -361,6 +361,38 @@ function antenna(): Scene {
   };
 }
 
+/** Space around a black hole (Flamm's paraboloid, z = 2√(rₛ(r − rₛ))), with packets falling in. */
+function blackhole(): Scene {
+  const rs = 0.8;
+  const rim = 6.4;
+  const depth = (r: number) => 2 * Math.sqrt(rs * Math.max(0, r - rs)) - 2 * Math.sqrt(rs * (rim - rs));
+  const at = (r: number, a: number): Vec => [r * Math.cos(a), r * Math.sin(a), depth(r)];
+  // Closer rings near the horizon, where the surface is steepest.
+  const rings = steps(19).map((i) => rs + (rim - rs) * (i / 18) ** 1.7);
+  const circles = rings.map((r) => steps(97).map((s) => at(r, (s / 96) * TAU)));
+  const spokes = steps(40).map((s) => rings.map((r) => at(r, (s / 40) * TAU)));
+  // An illustrative spiral: it turns at the Keplerian rate while it sinks.
+  const fall: { r: number; a: number }[] = [];
+  let [r, a] = [rim * 0.97, 0];
+  while (r > rs) {
+    fall.push({ r, a });
+    a += 0.16 / r ** 1.5;
+    r -= 0.012 + 0.02 / r ** 2;
+  }
+  return (pen, t, [mx, my]) => {
+    pen.look({ pitch: 0.5 + my * 0.1, yaw: t * 0.06 + mx * 0.2, scale: 0.1, lift: 1.6 });
+    circles.forEach((c, i) => pen.line(c, SHADES[Math.max(1, 5 - Math.floor(i / 3))], i ? 1 : 2.5, i ? 0.75 - i * 0.03 : 1));
+    spokes.forEach((s) => pen.line(s, "#8b5cf6", 1, 0.3));
+    for (let k = 0; k < 7; k++) {
+      const n = Math.floor((t * 45 + (k * fall.length) / 7) % fall.length);
+      const turn = k * 2.4;
+      const point = (i: number) => at(fall[i].r, fall[i].a + turn);
+      pen.line(steps(Math.min(n, 45) + 1).map((j) => point(n - j)), "#ede9fe", 1.6, 0.6);
+      pen.ball(point(n), 5, "#ffffff");
+    }
+  };
+}
+
 export const scenes: Record<SceneName, () => Scene> = {
-  spacetime, lorenz, orbital, packet, slits, orbits, landscape, bell, dct, antenna,
+  spacetime, lorenz, orbital, packet, slits, orbits, landscape, bell, dct, antenna, blackhole,
 };
