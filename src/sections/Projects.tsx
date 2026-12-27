@@ -22,7 +22,7 @@ export default function Projects() {
       <SectionHeading
         eyebrow="Selected Work"
         title="Projects"
-        subtitle="Swipe through the stack, and press a project to see how it was built and its most important commits."
+        subtitle="Spin through the stack, and press the project in the center to see how it was built and its most important commits."
       />
 
       <div className="max-w-5xl mx-auto px-5 md:px-8" data-reveal="up">
@@ -48,7 +48,11 @@ export default function Projects() {
                 style={size ? { width: `${size.w}px`, height: `${size.h}px` } : undefined}
                 data-index={i}
                 onClick={(e) => {
-                  if (wasDragged()) e.preventDefault();
+                  // Only the center card opens; a side card spins to the center.
+                  // A drag has already moved the stack, so its click does nothing.
+                  const dragged = wasDragged();
+                  if (dragged || i !== active) e.preventDefault();
+                  if (!dragged && i !== active) goTo(i);
                 }}
               >
                 <img
