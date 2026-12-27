@@ -1,4 +1,4 @@
-# fernandovazquez.dev
+# fervzqz.tech
 
 Personal portfolio built with [Next.js](https://nextjs.org) (App Router), styled with
 [Tailwind CSS](https://tailwindcss.com) and animated with

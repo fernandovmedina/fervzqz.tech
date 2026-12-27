@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 type Line = { kind: "cmd" | "out" | "err" | "dim"; text: string };
 
-const HOST = "fernandovazquez.dev";
+const HOST = "fervzqz.tech";
 const PROMPT = "fer@fervzqz:~$";
 
 function hashHex(input: string, len = 12) {

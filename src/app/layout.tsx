@@ -10,7 +10,7 @@ import { site } from "@/data/site";
 const title = "Fernando Vazquez — Fullstack Developer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fernandovazquez.dev"),
+  metadataBase: new URL("https://fervzqz.tech"),
   title,
   description: site.description,
   authors: [{ name: site.name }],
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     title,
     description: site.description,
-    url: "https://fernandovazquez.dev",
+    url: "https://fervzqz.tech",
   },
   twitter: { card: "summary" },
 };
