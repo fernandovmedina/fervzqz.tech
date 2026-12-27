@@ -10,7 +10,7 @@ export default function Footer({ base = "" }: { base?: string }) {
       <div className="max-w-7xl mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="text-center md:text-left">
           <a href={`${base}#top`} className="font-display font-bold text-2xl text-white tracking-tight">
-            f-root<span className="text-violet-400">.</span>
+            fervzqz<span className="text-violet-400">.</span>
           </a>
           <p className="text-sm text-gray-500 mt-2">
             © {year} {site.name}.

@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 type Line = { kind: "cmd" | "out" | "err" | "dim"; text: string };
 
 const HOST = "fernandovazquez.dev";
-const PROMPT = "fer@f-root:~$";
+const PROMPT = "fer@fervzqz:~$";
 
 function hashHex(input: string, len = 12) {
   let h = 2166136261;
@@ -39,7 +39,7 @@ function buildSession(path: string): Line[] {
     { kind: "err", text: `ls: cannot access '/var/www${path}': No such file or directory` },
     { kind: "cmd", text: `traceroute ${HOST}${path}` },
     { kind: "out", text: " 1  gateway (10.0.0.1)          0.412 ms" },
-    { kind: "out", text: " 2  edge.f-root (172.16.0.1)    3.118 ms" },
+    { kind: "out", text: " 2  edge.fervzqz (172.16.0.1)   3.118 ms" },
     { kind: "dim", text: " 3  * * *" },
     { kind: "dim", text: " 4  * * *" },
     { kind: "err", text: "traceroute: route to page lost after hop 2" },
@@ -101,7 +101,7 @@ export default function NotFoundTerminal() {
         <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
         <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
         <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-xs text-gray-500 truncate">fer@f-root: ~ — bash — 404</span>
+        <span className="ml-3 font-mono text-xs text-gray-500 truncate">fer@fervzqz: ~ — bash — 404</span>
       </div>
 
       <div
