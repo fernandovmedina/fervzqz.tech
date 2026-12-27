@@ -56,29 +56,38 @@ export const certificationMeta: Record<string, CertificationMeta> = {
     issuer: "Cisco Networking Academy",
     issued: "Nov 2026",
     credentialId: "5e68da2d-184b-4c7e-973e-3355c9ddf367",
+    url: "https://www.credly.com/badges/5e68da2d-184b-4c7e-973e-3355c9ddf367/public_url",
   },
   initial_configuration: {
     name: "Networking Devices and Initial Configuration",
     issuer: "Cisco Networking Academy",
-    issued: "Nov 2018",
+    issued: "Nov 2026",
     credentialId: "9d01f96e-5544-4a60-afc2-a394c181b7d7",
+    url: "https://www.credly.com/badges/9d01f96e-5544-4a60-afc2-a394c181b7d7/public_url",
   },
-};
-
-export const externalCertifications: CertificationMeta[] = [
-  {
+  introduction_to_linux: {
+    name: "LFS101: Introduction to Linux",
+    issuer: "The Linux Foundation",
+    issued: "Dec 2026",
+    credentialId: "338318f3-c0eb-443c-8453-9df089ea3486",
+    url: "https://www.credly.com/badges/338318f3-c0eb-443c-8453-9df089ea3486/public_url",
+  },
+  google_ads_search: {
     name: "Google Ads Search Certification",
     issuer: "Google",
     issued: "Nov 2026",
     expires: "Nov 2027",
     credentialId: "f0d842b0-8df5-4eb5-949c-89b9f2c6c1c3",
+    url: "https://www.credential.net/f0d842b0-8df5-4eb5-949c-89b9f2c6c1c3",
   },
-  {
+  google_analytics: {
     name: "Google Analytics Certification",
     issuer: "Google",
     issued: "Nov 2026",
     expires: "Nov 2027",
     credentialId: "897d82c3-48af-4cb8-bc25-311e6b105eb6",
+    url: "https://www.credential.net/897d82c3-48af-4cb8-bc25-311e6b105eb6",
   },
-  { name: "Linux Fundamentals", issuer: "The Linux Foundation" },
-];
+};
+
+export const externalCertifications: CertificationMeta[] = [];

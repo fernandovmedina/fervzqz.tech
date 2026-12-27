@@ -18,7 +18,7 @@ The only external tool that is gonna be used is the 21st.dev mcp to make a bette
 - Instagram: https://www.instagram.com/fernandovazquez.fv/
 - Mail: fernandovazquez.favm@gmail.com
 - Location: Saltillo, Coahuila, Mexico
-- CV: /public/cv.pdf
+- CV: /public/fervzqz_cv.pdf
 
 ## Technical information
 Im a software developer, i have been coding for 5 years, i started learning html and css, then learned ajavascript and react, the
