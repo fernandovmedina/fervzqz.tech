@@ -27,7 +27,7 @@ export default function Navbar({ base = "" }: { base?: string }) {
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8 h-16">
         <a href={`${base}#top`} className="font-display font-bold text-xl text-white tracking-tight">
-          f-root<span className="text-violet-400">.</span>
+          fervzqz<span className="text-violet-400">.</span>
         </a>
 
         <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
