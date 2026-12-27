@@ -92,6 +92,19 @@ change. Its keys are the project ids from `src/data/projects.ts`:
 `src/lib/commits.ts` checks the file, so a wrong id, hash, date or count fails
 `pnpm build` instead of reaching the site.
 
+### Recent activity
+
+The activity section lists the latest commits and pull requests. They come from
+`https://activity.fervzqz.tech`, the read-only API of the pipeline in the
+`jarvis` repository (`github-activity/`), which removes every detail of private
+repositories before storing anything.
+
+- `src/lib/activity.ts` checks each item and drops the wrong ones. If the API is
+  down, the section shows a short message and the build still passes.
+- The page is rebuilt at most once a minute, and the browser asks
+  `/api/activity` for newer entries while the tab is visible.
+- Set `ACTIVITY_API_URL` to use another API, for example in local tests.
+
 ### Mathematical backgrounds
 
 - `src/data/math.ts` sets the figures and formulas (LaTeX, rendered with KaTeX

@@ -25,6 +25,7 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#tech-orbit" },
   { label: "Projects", href: "#projects" },
+  { label: "Activity", href: "#activity" },
   { label: "Achievements", href: "#achievements" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
