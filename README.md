@@ -1,4 +1,4 @@
-# fernandovazquez.dev
+# fervzqz.tech
 
 Personal portfolio built with [Next.js](https://nextjs.org) (App Router), styled with
 [Tailwind CSS](https://tailwindcss.com) and animated with
@@ -32,12 +32,12 @@ pnpm typecheck   # run the TypeScript compiler
 
 ```
 src/
-├── app/          # App Router: layout.tsx, page.tsx, globals.css
+├── app/          # App Router: home, projects/[id], certifications, globals.css
 ├── components/   # Reusable UI components (e.g. BallButton, Icon)
-├── data/         # Data sources (stack.ts — tech stack items & categories)
+├── data/         # Data sources (projects, important commits, formulas, stack…)
 ├── icons/        # Inline SVG icon bodies rendered by components/Icon.tsx
-├── lib/          # Small helpers
-└── sections/     # Page sections (TechStack.tsx)
+├── lib/          # Helpers, including graphs.ts (background figures)
+└── sections/     # Sections of the home page
 ```
 
 ### Tech stack section
@@ -56,3 +56,49 @@ automatically from the data. Available categories:
 
 To add a technology, add an entry with its icon and categories to the relevant
 array (`frameworks`, `languages`, `cloudInfra`, or `tools`) in `stack.ts`.
+
+### Important commits
+
+Each project has a page at `/projects/<id>` that lists its important commits.
+They live in `src/data/commits.json`, the only file the Hermes agent needs to
+change. Its keys are the project ids from `src/data/projects.ts`:
+
+```json
+{
+  "netflix-clone": {
+    "reviewed": 65,
+    "commits": [
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "<full 40-character hash>",
+        "date": "2026-08-21",
+        "title": "Stream video with HLS",
+        "summary": "One or two plain sentences on what changed for the project.",
+        "additions": 2478,
+        "deletions": 1
+      }
+    ]
+  }
+}
+```
+
+- `reviewed` is how many commits were looked at in total. Raise it even when
+  nothing new is important enough to list.
+- For a merged pull request, add `"pr": 12` and use the hash of its merge commit.
+- Order does not matter: the page sorts by date.
+- Everything here is public. Leave out private repositories; a project without
+  commits says that its code is private.
+
+`src/lib/commits.ts` checks the file, so a wrong id, hash, date or count fails
+`pnpm build` instead of reaching the site.
+
+### Mathematical backgrounds
+
+- `src/data/math.ts` sets the figures and formulas (LaTeX, rendered with KaTeX
+  on the server) for every section and project page. A formula's `tilt` is its
+  inclination in space.
+- `src/lib/scenes.ts` has the animated 3D figures: surfaces `f(x, y, t)` such as
+  curved space-time and a quantum wave packet, densities `f(x, y, z)` such as the
+  hydrogen orbitals, and orbits. They only draw while on screen, and show a still
+  frame to visitors who prefer reduced motion.
+- `src/lib/graphs.ts` computes the flat figures at build time.

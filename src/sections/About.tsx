@@ -41,7 +41,7 @@ export default function About() {
 
         <div className="grid grid-cols-2 gap-4" data-reveal="left">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/40 transition-colors">
+            <div key={stat.label} className="rounded-2xl border border-white/10 bg-[#151517]/95 p-6 hover:border-violet-400/40 transition-colors">
               <p className="text-4xl md:text-5xl font-display font-bold text-white">{stat.value}</p>
               <p className="text-sm text-gray-400 mt-2">{stat.label}</p>
             </div>

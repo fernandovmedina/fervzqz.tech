@@ -32,6 +32,7 @@ export function useCardStack(len: number, sizeFor: SizeFn, autoAdvanceMs = 3500)
   const cardRefs = useRef<HTMLElement[]>([]);
   const hovering = useRef(false);
   const drag = useRef({ active: false, startX: 0, startT: 0 });
+  const dragged = useRef(false);
   const animate = useRef(false);
   const sizeForRef = useRef(sizeFor);
   sizeForRef.current = sizeFor;
@@ -126,6 +127,7 @@ export function useCardStack(len: number, sizeFor: SizeFn, autoAdvanceMs = 3500)
   useEffect(() => () => cardRefs.current.forEach((card) => gsap.killTweensOf(card)), []);
 
   const onPointerDown = (e: React.PointerEvent) => {
+    dragged.current = false;
     const card = (e.target as HTMLElement).closest<HTMLElement>(".stack-card");
     if (!card || Number(card.dataset.index) !== active) return;
     drag.current = { active: true, startX: e.clientX, startT: performance.now() };
@@ -136,6 +138,7 @@ export function useCardStack(len: number, sizeFor: SizeFn, autoAdvanceMs = 3500)
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag.current.active) return;
     const dx = e.clientX - drag.current.startX;
+    if (Math.abs(dx) > 6) dragged.current = true;
     gsap.set(cardRefs.current[active], { x: `+=${dx * 0.15}` });
   };
 
@@ -178,5 +181,8 @@ export function useCardStack(len: number, sizeFor: SizeFn, autoAdvanceMs = 3500)
     if (el) cardRefs.current[i] = el;
   };
 
-  return { active, shown, infoVisible, size, goTo, stageProps, cardRef };
+  /** True when the last press was a drag, so its click should be ignored. */
+  const wasDragged = () => dragged.current;
+
+  return { active, shown, infoVisible, size, goTo, stageProps, cardRef, wasDragged };
 }

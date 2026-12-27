@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
 import Icon from "@/components/Icon";
 import { projects } from "@/data/projects";
@@ -12,7 +13,7 @@ const cardSize: SizeFn = (stageW) => {
 };
 
 export default function Projects() {
-  const { active, shown, infoVisible, size, goTo, stageProps, cardRef } = useCardStack(projects.length, cardSize);
+  const { active, shown, infoVisible, size, goTo, stageProps, cardRef, wasDragged } = useCardStack(projects.length, cardSize);
 
   const project = projects[shown];
 
@@ -21,7 +22,7 @@ export default function Projects() {
       <SectionHeading
         eyebrow="Selected Work"
         title="Projects"
-        subtitle="Drag, click or swipe through the stack — every card is a real product I've built."
+        subtitle="Spin through the stack, and press the project in the center to see how it was built and its most important commits."
       />
 
       <div className="max-w-5xl mx-auto px-5 md:px-8" data-reveal="up">
@@ -38,14 +39,20 @@ export default function Projects() {
 
           <div className="absolute inset-0 flex items-end justify-center" style={{ perspective: "1100px" }}>
             {projects.map((p, i) => (
-              <article
+              <Link
                 key={p.id}
+                href={`/projects/${p.id}`}
+                draggable={false}
                 ref={cardRef(i)}
                 className="stack-card absolute bottom-0 rounded-2xl border-4 border-white/10 overflow-hidden shadow-xl will-change-transform select-none"
                 style={size ? { width: `${size.w}px`, height: `${size.h}px` } : undefined}
                 data-index={i}
-                onClick={() => {
-                  if (i !== active) goTo(i);
+                onClick={(e) => {
+                  // Only the center card opens; a side card spins to the center.
+                  // A drag has already moved the stack, so its click does nothing.
+                  const dragged = wasDragged();
+                  if (dragged || i !== active) e.preventDefault();
+                  if (!dragged && i !== active) goTo(i);
                 }}
               >
                 <img
@@ -61,7 +68,7 @@ export default function Projects() {
                   <h3 className="truncate text-lg font-display font-semibold text-white">{p.title}</h3>
                   <p className="mt-1 line-clamp-2 text-sm text-white/80">{p.description}</p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -94,17 +101,25 @@ export default function Projects() {
               </span>
             ))}
           </div>
-          {project.href && (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-violet-200 transition-colors"
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+            <Link
+              href={`/projects/${project.id}`}
+              className="inline-flex items-center h-11 px-6 rounded-full text-sm font-semibold text-white bg-violet-600 hover:bg-violet-500 transition-colors"
             >
-              View on GitHub
-              <Icon name="arrow-up-right-solid" className="w-3.5 h-3.5" />
-            </a>
-          )}
+              Open project
+            </Link>
+            {project.href && (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-violet-200 transition-colors"
+              >
+                View on GitHub
+                <Icon name="arrow-up-right-solid" className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

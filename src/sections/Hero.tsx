@@ -9,8 +9,8 @@ export default function Hero() {
     <section id="top" className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
       <WebGLShader />
 
-      <div className="relative border border-[#27272a] p-2 w-[92%] mx-auto max-w-3xl mt-16" data-reveal="up">
-        <div className="relative border border-[#27272a] py-10 overflow-hidden bg-black/20 backdrop-blur-[2px]">
+      <div className="relative z-20 border border-[#27272a] p-2 w-[92%] mx-auto max-w-3xl mt-16" data-reveal="up">
+        <div className="relative border border-[#27272a] py-10 overflow-hidden bg-black/55 backdrop-blur-[2px]">
           <p className="text-center text-xs md:text-sm font-mono tracking-[0.3em] uppercase text-violet-300/80 mb-4">
             {site.role} · Saltillo, MX
           </p>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/space-grotesk";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import Cursor from "@/components/Cursor";
 import Reveal from "@/components/Reveal";
@@ -9,7 +10,7 @@ import { site } from "@/data/site";
 const title = "Fernando Vazquez — Fullstack Developer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fernandovazquez.dev"),
+  metadataBase: new URL("https://fervzqz.tech"),
   title,
   description: site.description,
   authors: [{ name: site.name }],
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     title,
     description: site.description,
-    url: "https://fernandovazquez.dev",
+    url: "https://fervzqz.tech",
   },
   twitter: { card: "summary" },
 };
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Cursor />
         {children}

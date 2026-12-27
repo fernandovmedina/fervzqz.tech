@@ -1,0 +1,343 @@
+{
+  "hermes-agent": {
+    "reviewed": 47,
+    "commits": [
+      {
+        "repo": "fernandovmedina/fervzqz.tech",
+        "sha": "d144af64d1acd7216463886e891eceb622ee594b",
+        "date": "2026-12-08",
+        "title": "Automate the path from dev to main",
+        "summary": "GitHub Actions checks every change, then opens the pull request to production.",
+        "additions": 112,
+        "deletions": 0
+      },
+      {
+        "repo": "fernandovmedina/jarvis",
+        "sha": "d69e65751b3f89066e8f5ce0624407ba20bf8197",
+        "date": "2026-11-25",
+        "title": "Harden the server after a freeze",
+        "summary": "Traced a hang to the Wi-Fi card, then added a script that turns off its power saving, captures kernel dumps and lets the machine reboot itself.",
+        "additions": 114,
+        "deletions": 0
+      },
+      {
+        "repo": "fernandovmedina/jarvis",
+        "sha": "44bb94f4f371db3b6ffe5aa132cf69ed43b7bea5",
+        "date": "2026-11-23",
+        "title": "Add a live terminal dashboard",
+        "summary": "A Rust console app that shows the state of the server and its services.",
+        "additions": 1517,
+        "deletions": 0
+      },
+      {
+        "repo": "fernandovmedina/jarvis",
+        "sha": "c4a50bde2e3a05045f2cbc618f356e8723433cce",
+        "date": "2026-11-23",
+        "title": "Make the server reproducible",
+        "summary": "An installation guide and a repeatable script that rebuild the whole Fedora host, from SSH and firewall to the agent itself.",
+        "additions": 675,
+        "deletions": 0
+      },
+      {
+        "repo": "fernandovmedina/fervzqz.tech",
+        "sha": "71f7748ce4e87e8d6f9c8dd6693ec88b8f775cd6",
+        "date": "2026-10-08",
+        "title": "Move this portfolio from Astro to Next.js",
+        "summary": "A full port of the site, keeping its design and animations.",
+        "additions": 2288,
+        "deletions": 5244
+      },
+      {
+        "repo": "fernandovmedina/fervzqz.tech",
+        "sha": "c40f2f1203dd44308718ca3202cac8af12ea2740",
+        "date": "2026-07-08",
+        "title": "Build the full portfolio",
+        "summary": "Hero, experience, projects, achievements and contact in one release.",
+        "additions": 2841,
+        "deletions": 66
+      }
+    ]
+  },
+  "tindertec": {
+    "reviewed": 44,
+    "commits": [
+      {
+        "repo": "neurovix/tindertec-flutter",
+        "sha": "130afa3b5ea3a612af806fec03aab874cc433ba2",
+        "date": "2026-01-28",
+        "title": "Get the app ready for production",
+        "summary": "The release candidate prepared for the App Store submission.",
+        "additions": 4,
+        "deletions": 5
+      },
+      {
+        "repo": "neurovix/tindertec-flutter",
+        "sha": "5f77a65e573e7dfe3e36cbf726e6095655851dd8",
+        "date": "2026-01-25",
+        "title": "Add in-app purchases",
+        "summary": "A stable version of the six-month premium plan on iOS.",
+        "additions": 761,
+        "deletions": 269
+      },
+      {
+        "repo": "neurovix/tindertec-flutter",
+        "sha": "4477d5808e75760fa4bfc327bc7c79c1ec0db158",
+        "date": "2026-01-19",
+        "title": "Add Stripe payments on Android",
+        "summary": "Card payments for the premium plan.",
+        "additions": 718,
+        "deletions": 307
+      },
+      {
+        "repo": "neurovix/tindertec-flutter",
+        "sha": "60be56b6a97b45ebe83680cb98fc8e8eabe9c273",
+        "date": "2026-01-16",
+        "title": "Open the app to other schools",
+        "summary": "Support for more than one campus, with the database changes it needed.",
+        "additions": 1033,
+        "deletions": 719
+      },
+      {
+        "repo": "neurovix/tindertec-flutter",
+        "sha": "3271d2283aac8d34da788c0d03c2b8013e08d50f",
+        "date": "2026-01-08",
+        "title": "Finish card swiping and profiles",
+        "summary": "The core of the product: swipe through people and open their profile.",
+        "additions": 331,
+        "deletions": 321
+      },
+      {
+        "repo": "neurovix/tindertec-flutter",
+        "sha": "347f9f941f7669fd4c06726bfcd096b3b36d18ac",
+        "date": "2025-12-31",
+        "title": "Move authentication to Supabase",
+        "summary": "Replaced the first Firebase login.",
+        "additions": 508,
+        "deletions": 246
+      }
+    ]
+  },
+  "netflix-clone": {
+    "reviewed": 65,
+    "commits": [
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "50177f4087047a8f2299d5f746dfe0008fddb778",
+        "date": "2026-12-26",
+        "title": "Retire the first Go backend",
+        "summary": "Removed the microservices to rewrite them by hand. The frontend now runs on placeholder data.",
+        "additions": 0,
+        "deletions": 8589
+      },
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "aa5bf5e8d4751e08ac134c2aabd88ca5cbe36a0b",
+        "date": "2026-08-24",
+        "title": "Fix routing when services scale",
+        "summary": "NGINX now looks up each replica at request time, so a restart can no longer send traffic to the wrong service.",
+        "additions": 3938,
+        "deletions": 461
+      },
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "c754450d1b7c0e5421bb3bc646126139406341f4",
+        "date": "2026-08-21",
+        "title": "Add the user service",
+        "summary": "Profiles, favorites, watch progress and payments. Prices are always computed on the server, in whole cents.",
+        "additions": 2347,
+        "deletions": 34
+      },
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "388e18cb78969a2a8affca4e15db09af89374cd8",
+        "date": "2026-08-21",
+        "title": "Stream video with HLS",
+        "summary": "Uploads are queued, transcoded with ffmpeg and served at several qualities. Two workers can never take the same job.",
+        "additions": 2478,
+        "deletions": 1
+      },
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "72cca14b74560edd3ea15b94a16e3830f556ef20",
+        "date": "2026-08-21",
+        "title": "Run the full stack behind one load balancer",
+        "summary": "Every service in Docker, with several replicas balanced by NGINX.",
+        "additions": 465,
+        "deletions": 63
+      },
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "de31702af22a68b7d621bf3dfe0891cc8868d076",
+        "date": "2026-08-21",
+        "title": "Replace Supabase auth with my own",
+        "summary": "Signed tokens any replica can verify, refresh tokens that rotate on every use, and Google sign-in.",
+        "additions": 2256,
+        "deletions": 620
+      },
+      {
+        "repo": "fernandovmedina/netflix-clone",
+        "sha": "df0151950c5a9ae2bdba0eed9f8d52db19e3c65f",
+        "date": "2026-07-09",
+        "title": "Build the first Go auth service",
+        "summary": "Five containers behind NGINX, checking tokens and proxying requests.",
+        "additions": 1234,
+        "deletions": 82
+      }
+    ]
+  },
+  "xray-diagnosis": {
+    "reviewed": 7,
+    "commits": [
+      {
+        "repo": "fernandovmedina/school-doctor-project",
+        "sha": "647b35c754169ac6a86774f558eb3b0d13e69b73",
+        "date": "2026-02-12",
+        "title": "Add the model and its recommendations",
+        "summary": "The trained image model runs in the app, and a language model turns its result into recommendations.",
+        "additions": 821,
+        "deletions": 124
+      },
+      {
+        "repo": "fernandovmedina/school-doctor-project",
+        "sha": "33bfbf96006705bd96a1e8fe08f20ce3409978b3",
+        "date": "2026-02-12",
+        "title": "Finish authentication",
+        "summary": "Sign-up and login with Supabase.",
+        "additions": 190,
+        "deletions": 119
+      },
+      {
+        "repo": "fernandovmedina/school-doctor-project",
+        "sha": "e760eff5466d44cd9776d79ebb9d165cb2f18461",
+        "date": "2026-02-11",
+        "title": "Finish the interface",
+        "summary": "All the screens, from login to the page where an X-ray is uploaded.",
+        "additions": 926,
+        "deletions": 95
+      }
+    ]
+  },
+  "car-advisor": {
+    "reviewed": 10,
+    "commits": [
+      {
+        "repo": "fernandovmedina/pdatascience",
+        "sha": "e02234c03ff6443a851b98a01facceb8edef4d98",
+        "date": "2026-06-01",
+        "title": "Connect the model to the website",
+        "summary": "A Python API serves the predictions to the frontend.",
+        "additions": 456,
+        "deletions": 3
+      },
+      {
+        "repo": "fernandovmedina/pdatascience",
+        "sha": "d3e7d03eb6ec335ece33ca15c6182d17b3dfa386",
+        "date": "2026-05-31",
+        "title": "Finish the prediction model",
+        "summary": "Cleaned the data and trained the final version.",
+        "additions": 12247,
+        "deletions": 67
+      },
+      {
+        "repo": "fernandovmedina/pdatascience",
+        "sha": "af2e10d3643dcaee37f1620cfd6344a2225058a4",
+        "date": "2026-05-28",
+        "title": "Add the car dataset",
+        "summary": "The raw data and the first modeling notebook.",
+        "additions": 97847,
+        "deletions": 0
+      }
+    ]
+  },
+  "logic-exercises": {
+    "reviewed": 31,
+    "commits": [
+      {
+        "repo": "fernandovmedina/logic-exercises",
+        "sha": "5f0e0d42a4d27e036381324136418f5556590cbc",
+        "date": "2026-10-30",
+        "title": "Break a cipher with letter frequencies",
+        "summary": "Decrypts a substitution cipher by comparing its letters with how often each one appears in Spanish.",
+        "additions": 106,
+        "deletions": 0
+      },
+      {
+        "repo": "fernandovmedina/logic-exercises",
+        "sha": "e82230cbd4183d33611bd979fd771bd6ef6bcc9d",
+        "date": "2026-10-30",
+        "title": "Add keypad combinations and text encoding",
+        "summary": "An iterative keypad solution, plus an exploration of ASCII, Unicode and UTF-8.",
+        "additions": 81,
+        "deletions": 2
+      },
+      {
+        "repo": "fernandovmedina/logic-exercises",
+        "sha": "c0e5ca90f329ba737f206d0c2fafd3ea98607344",
+        "date": "2026-07-24",
+        "title": "Match regular expressions",
+        "summary": "A first solution to LeetCode problem 10.",
+        "additions": 25,
+        "deletions": 0
+      },
+      {
+        "repo": "fernandovmedina/logic-exercises",
+        "sha": "26ee9473957334c47ea39d10567bd16baad0719d",
+        "date": "2026-04-04",
+        "title": "Finish the Amazon-style interview set",
+        "summary": "Sliding window, intervals, islands, top-k and more.",
+        "additions": 170,
+        "deletions": 1
+      },
+      {
+        "repo": "fernandovmedina/logic-exercises",
+        "sha": "6f801eaad9f9bfe22c46de0d2d6ab6a2486eb7c3",
+        "date": "2026-03-27",
+        "title": "Solve the first three problems",
+        "summary": "Two sum, palindrome number and Roman numerals.",
+        "additions": 68,
+        "deletions": 0
+      }
+    ]
+  },
+  "grandparents-app": {
+    "reviewed": 14,
+    "commits": [
+      {
+        "repo": "fernandovmedina/grandparents-app",
+        "sha": "419745b12f64243a6f17d8a2425e9fc5c3c0d14c",
+        "date": "2026-07-08",
+        "title": "Redesign the app",
+        "summary": "A new interface, two years after the first version.",
+        "additions": 697,
+        "deletions": 322
+      },
+      {
+        "repo": "fernandovmedina/grandparents-app",
+        "sha": "aac2630ac035eeabb4d6e0eb135ca6d4b6fd3bdb",
+        "date": "2026-07-08",
+        "title": "Upgrade to Expo SDK 54",
+        "summary": "Brought the app to current React Native and moved it to pnpm.",
+        "additions": 10933,
+        "deletions": 19715
+      },
+      {
+        "repo": "fernandovmedina/grandparents-app",
+        "sha": "7a06b51ae4967117844dd299e1b9609f292ec235",
+        "date": "2024-08-08",
+        "title": "Release in English and Spanish",
+        "summary": "The first production builds for Android.",
+        "additions": 91,
+        "deletions": 13
+      },
+      {
+        "repo": "fernandovmedina/grandparents-app",
+        "sha": "d2014e81626ddb0241472c1110b085ab0cadd4be",
+        "date": "2024-08-06",
+        "title": "Publish the first version",
+        "summary": "Tap a photo, and the call starts.",
+        "additions": 20401,
+        "deletions": 0
+      }
+    ]
+  }
+}
