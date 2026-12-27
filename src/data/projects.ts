@@ -15,7 +15,7 @@ export const projects: Project[] = [
     title: "ALRA ERP",
     description: "QR-based traceability PWA for a plastic recycling plant",
     longDescription:
-      "Follows every material lot from receiving through grinding, pelletizing and sale or customer return, with inventory by material state, productivity metrics and automated PDF reports sent by email. Multi-step inventory operations are atomic via PostgreSQL RPC functions, role-based access is enforced with Row Level Security, and the app was migrated from Expo/React Native to a Next.js PWA with a dependency-free QR generator and camera scanning — backward-compatible with labels already printed on the plant floor.",
+      "Follows every material lot from receiving through grinding, pelletizing and sale or customer return, with inventory by material state, productivity metrics and automated PDF reports sent by email. A serverless backend on Supabase Edge Functions generates the reports with jsPDF and sends them through Resend. Multi-step inventory operations are atomic via PostgreSQL RPC functions, role-based access is enforced with Row Level Security, and the app was migrated from Expo/React Native to a Next.js PWA with a dependency-free QR generator and camera scanning — backward-compatible with labels already printed on the plant floor.",
     image: "/projects/alra-plastic.svg",
     tag: "Client · Production",
     tech: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Edge Functions", "Resend", "jsPDF"],
@@ -43,7 +43,7 @@ export const projects: Project[] = [
   },
   {
     id: "tindertec",
-    title: "Tindertec",
+    title: "TinderTec",
     description: "University social platform — 200+ organic users on launch day",
     longDescription:
       "Social platform for students of TecNM Campus Saltillo. Reached 200+ organic users on its first day with no paid acquisition. After an App Store rejection, the Flutter app was re-engineered as a Next.js, Supabase and Stripe web platform in under three days.",

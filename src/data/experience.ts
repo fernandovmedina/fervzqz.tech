@@ -12,9 +12,8 @@ export const experience: Experience[] = [
   {
     company: "Justia",
     role: "SEO Intern — Internal Tools Engineering (SEO Team Tools)",
-    period: "2026 — Present",
-    location: "Remote",
-    current: true,
+    period: "Oct 2026 — Dec 2026",
+    location: "On site",
     bullets: [
       "Designed and built GBP Optimizer, an internal platform that audits, monitors and edits law firms' Google Business Profile listings against Justia's local SEO guidelines — a step toward replacing a paid third-party tool.",
       "Built an audit engine that scores each listing from 0 to 100 using 36 versioned rules across 6 weighted sections (core listing, reviews, posts, citations, website, services) and returns prioritized recommendations.",
@@ -27,11 +26,10 @@ export const experience: Experience[] = [
   {
     company: "Roceel",
     role: "Full-Stack Developer",
-    period: "Jan 2026 — Dec 2026",
+    period: "Jan 2026 — Sep 2026",
     location: "Ramos Arizpe, Mexico",
-    current: true,
     bullets: [
-      "Developing a custom ERP for customer records, electric-motor repair workflows, inventory and staff, replacing manual processes.",
+      "Developed a custom ERP for customer records, electric-motor repair workflows, inventory and staff, replacing manual processes.",
       "Role-based modules for every department (HR, finance, logistics and workshop) plus a dedicated client portal.",
       "Facial-recognition attendance and barcode scans at each workstation for full traceability, from workshop entry to client return.",
     ],
@@ -51,7 +49,7 @@ export const experience: Experience[] = [
     tech: ["Next.js", "TypeScript", "Go", "PostgreSQL", "Supabase", "Flutter"],
   },
   {
-    company: "Tindertec",
+    company: "TinderTec",
     role: "Founder & Lead Developer",
     period: "2026",
     location: "Saltillo, Mexico",
