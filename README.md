@@ -94,6 +94,11 @@ change. Its keys are the project ids from `src/data/projects.ts`:
 
 ### Mathematical backgrounds
 
-`src/lib/graphs.ts` computes each figure from its equation at build time, and
-`src/data/math.ts` sets the figure and formulas (LaTeX, rendered with KaTeX) for
-every section and project page.
+- `src/data/math.ts` sets the figures and formulas (LaTeX, rendered with KaTeX
+  on the server) for every section and project page. A formula's `tilt` is its
+  inclination in space.
+- `src/lib/scenes.ts` has the animated 3D figures: surfaces `f(x, y, t)` such as
+  curved space-time and a quantum wave packet, densities `f(x, y, z)` such as the
+  hydrogen orbitals, and orbits. They only draw while on screen, and show a still
+  frame to visitors who prefer reduced motion.
+- `src/lib/graphs.ts` computes the flat figures at build time.
