@@ -33,9 +33,9 @@ export default function About() {
           </p>
           <p>
             Beyond client work, I run my own software studio — <span className="text-white font-semibold">Neurovix</span> —
-            building ERPs, offline-first PWAs and AI automations for real companies in northern Mexico — while
-            building internal SEO tooling at <span className="text-white font-semibold">Justia</span> and finishing my
-            B.S. in Computer Systems Engineering at TecNM Saltillo.
+            building ERPs, offline-first PWAs and AI automations for real companies in northern Mexico. Most
+            recently I built internal SEO tooling at <span className="text-white font-semibold">Justia</span> while
+            finishing my B.S. in Computer Systems Engineering at TecNM Saltillo.
           </p>
         </div>
 
