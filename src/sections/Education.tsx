@@ -3,7 +3,7 @@ import CertificationStack from "@/components/CertificationStack";
 import { education, spokenLanguages } from "@/data/education";
 import { getCertifications } from "@/lib/certifications";
 
-const card = "rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/40 transition-colors";
+const card = "rounded-2xl border border-white/10 bg-[#151517]/95 p-6 hover:border-violet-400/40 transition-colors";
 const label = "text-[10px] font-bold uppercase tracking-wider text-violet-300";
 
 export default function Education() {

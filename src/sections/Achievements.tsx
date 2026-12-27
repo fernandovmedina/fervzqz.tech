@@ -17,7 +17,7 @@ export default function Achievements() {
           <div
             key={a.title}
             className={cn(
-              "group rounded-2xl border border-white/10 bg-white/[0.03] p-6 flex flex-col gap-4",
+              "group rounded-2xl border border-white/10 bg-[#151517]/95 p-6 flex flex-col gap-4",
               "hover:border-violet-400/40 hover:bg-violet-500/[0.04] transition-colors",
               i === 0 && "sm:col-span-2 lg:col-span-1",
             )}

@@ -157,3 +157,17 @@ body {
   height: 2.5rem;
   object-fit: contain;
 }
+
+/* Mathematical backgrounds (MathBackdrop.tsx) */
+.math-backdrop {
+  mask-image: linear-gradient(transparent, #000 6rem, #000 calc(100% - 4rem), transparent);
+}
+
+.math-formula {
+  color: rgba(221, 214, 254, 0.42);
+  font-size: 1.05rem;
+}
+
+.math-formula .katex-display {
+  margin: 0;
+}

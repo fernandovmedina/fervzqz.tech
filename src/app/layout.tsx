@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/space-grotesk";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import Cursor from "@/components/Cursor";
 import Reveal from "@/components/Reveal";
@@ -31,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Cursor />
         {children}
