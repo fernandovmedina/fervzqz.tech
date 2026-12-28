@@ -206,3 +206,95 @@ body {
 .math-scene {
   mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
+
+/* How the site updates itself (HeroPipeline.tsx). One step every 0.8s after a
+   0.6s start: the last one ends at 0.6 + 4 * 0.8 + 0.5 = 4.3s. */
+.pipeline-node,
+.pipeline-text {
+  animation: pipeline-node 0.5s ease-out calc(0.6s + var(--step) * 0.8s) backwards;
+}
+
+.pipeline-text {
+  animation-name: pipeline-text;
+}
+
+/* Fills during the wait before its step lights up. */
+.pipeline-line {
+  transform-origin: top left;
+  animation: pipeline-line 0.5s ease-in-out calc(0.1s + var(--step) * 0.8s) backwards;
+}
+
+@keyframes pipeline-node {
+  from {
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  40% {
+    border-color: #c4b5fd;
+    background-color: #7c3aed;
+    color: #fff;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes pipeline-text {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@keyframes pipeline-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (min-width: 48rem) {
+  .pipeline-line {
+    animation-name: pipeline-line-across;
+  }
+}
+
+@keyframes pipeline-line-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-node,
+  .pipeline-text,
+  .pipeline-line {
+    animation: none;
+  }
+}
+
+/* Fake sessions and job titles of the hero (HeroLarp.tsx) */
+.larp-line {
+  animation: larp-line 0.15s ease-out calc(0.6s + var(--line) * 0.9s) backwards;
+}
+
+.larp-swap {
+  animation: larp-swap 0.3s ease-out;
+}
+
+@keyframes larp-line {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes larp-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .larp-line,
+  .larp-swap {
+    animation: none;
+  }
+}

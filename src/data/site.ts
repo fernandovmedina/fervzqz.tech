@@ -3,6 +3,7 @@ import type { IconName } from "@/icons";
 export const site = {
   name: "Fernando Vazquez",
   role: "Fullstack Developer",
+  learning: "Learning AI/ML",
   location: "Saltillo, Coahuila, Mexico",
   email: "fernandovazquez.favm@gmail.com",
   github: "https://github.com/fernandovmedina",
