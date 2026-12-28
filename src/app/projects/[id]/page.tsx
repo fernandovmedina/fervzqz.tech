@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import CommitPlot from "@/components/CommitPlot";
 import Formula from "@/components/Formula";
 import Icon from "@/components/Icon";
@@ -9,6 +10,7 @@ import MathScene3D from "@/components/MathScene3D";
 import Navbar from "@/components/Navbar";
 import { projectMath } from "@/data/math";
 import { projects } from "@/data/projects";
+import { getArchitecture } from "@/lib/architecture";
 import { commitUrl, formatDate, getProjectCommits } from "@/lib/commits";
 import Footer from "@/sections/Footer";
 
@@ -42,6 +44,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
   const math = projectMath[id];
   const { commits, reviewed } = getProjectCommits(id);
+  const architecture = await getArchitecture(project);
 
   return (
     <>
@@ -116,6 +119,29 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {architecture && (
+          <section id="architecture" className="border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+              <h2 className="text-3xl md:text-4xl font-display font-semibold text-white">{architecture.title}</h2>
+              {architecture.intro && (
+                <p className="mt-4 max-w-2xl text-gray-300 leading-relaxed md:text-lg">{architecture.intro}</p>
+              )}
+              <ArchitectureDiagram code={architecture.diagram} label={`${architecture.title} of ${project.title}`} />
+              {architecture.url && (
+                <a
+                  href={architecture.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 h-11 text-sm font-semibold text-violet-300 hover:text-white transition-colors"
+                >
+                  Read the details on GitHub
+                  <Icon name="arrow-up-right-solid" className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+          </section>
+        )}
 
         <section id="commits" className="border-t border-white/10 bg-[#0b0b0c]">
           <div className="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
