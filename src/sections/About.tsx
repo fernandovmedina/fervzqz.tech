@@ -12,7 +12,7 @@ export default function About() {
     <section id="about" className="w-full pb-24 md:pb-32">
       <SectionHeading eyebrow="Who I Am" title="About Me" subtitle="Backend at heart, fullstack in practice." />
 
-      <div className="max-w-6xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div className="space-y-5 text-gray-300 leading-relaxed" data-reveal="right">
           <p>
             I&apos;m a software developer from <span className="text-white font-semibold">Saltillo, Mexico</span>, coding for
@@ -39,10 +39,10 @@ export default function About() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4" data-reveal="left">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-4" data-reveal="left">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-white/10 bg-[#151517]/95 p-6 hover:border-violet-400/40 transition-colors">
-              <p className="text-4xl md:text-5xl font-display font-bold text-white">{stat.value}</p>
+            <div key={stat.label} className="rounded-2xl border border-white/10 bg-[#151517]/95 p-5 sm:p-6 hover:border-violet-400/40 transition-colors">
+              <p className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white">{stat.value}</p>
               <p className="text-sm text-gray-400 mt-2">{stat.label}</p>
             </div>
           ))}

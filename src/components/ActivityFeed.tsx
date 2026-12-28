@@ -2,7 +2,7 @@
 
 // Starts with the entries rendered on the server and asks for newer ones once
 // a minute while the tab is visible.
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Icon from "@/components/Icon";
 import { cn } from "@/lib/cn";
@@ -87,7 +87,17 @@ export default function ActivityFeed({ initial }: { initial: Activity[] | null }
           <div className="min-w-0 flex-1">
             <p className={cn("break-words leading-relaxed", item.private ? "text-gray-300" : "font-medium text-white")}>{item.text}</p>
             <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-gray-400">
-              {!item.private && <span className="break-all">{item.repository}</span>}
+              {!item.private && (
+                // Long names break after the owner, not in the middle of a word.
+                <span className="min-w-0 break-words">
+                  {item.repository.split("/").map((part, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && <>/<wbr /></>}
+                      {part}
+                    </Fragment>
+                  ))}
+                </span>
+              )}
               {!item.private && <span aria-hidden="true">·</span>}
               <span>{item.private ? "Private" : "Public"}</span>
               <span aria-hidden="true">·</span>
