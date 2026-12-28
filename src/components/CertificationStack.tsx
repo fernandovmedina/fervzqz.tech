@@ -36,7 +36,7 @@ export default function CertificationStack({ certifications }: { certifications:
             <article
               key={c.name}
               ref={cardRef(i)}
-              className="stack-card absolute bottom-0 rounded-2xl border-4 border-white/10 bg-[#0d0d12] overflow-hidden shadow-xl will-change-transform select-none flex items-center justify-center"
+              className="stack-card absolute bottom-0 rounded-2xl border-4 border-white/10 bg-[#0d0d12] overflow-hidden shadow-xl will-change-transform select-none touch-pan-y flex items-center justify-center"
               style={size ? { width: `${size.w}px`, height: `${size.h}px` } : undefined}
               data-index={i}
               onClick={() => {
@@ -61,14 +61,16 @@ export default function CertificationStack({ certifications }: { certifications:
       </div>
 
       {/* Dots */}
-      <div className="mt-6 flex items-center justify-center gap-2">
+      <div className="mt-6 flex items-center justify-center">
         {certifications.map((c, i) => (
           <button
             key={c.name}
             onClick={() => goTo(i)}
-            className={cn("h-2 w-2 rounded-full hover:bg-white/50 transition", i === active ? "bg-white" : "bg-white/30")}
+            className="group flex h-8 w-6 items-center justify-center"
             aria-label={`Go to ${c.name}`}
-          ></button>
+          >
+            <span className={cn("h-2 w-2 rounded-full group-hover:bg-white/50 transition", i === active ? "bg-white" : "bg-white/30")} />
+          </button>
         ))}
       </div>
 
