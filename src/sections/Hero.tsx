@@ -1,27 +1,33 @@
-import WebGLShader from "@/components/WebGLShader";
 import LiquidButton from "@/components/LiquidButton";
 import GlassFilter from "@/components/GlassFilter";
+import { LarpTerminals, LarpTitle } from "@/components/HeroLarp";
+import HeroPipeline from "@/components/HeroPipeline";
 import Icon from "@/components/Icon";
 import { site, socials } from "@/data/site";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
-      <WebGLShader />
+    <section id="top" className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden pb-16">
+      <LarpTerminals />
 
       <div className="relative z-20 border border-[#27272a] p-2 w-[92%] mx-auto max-w-3xl mt-16" data-reveal="up">
-        <div className="relative border border-[#27272a] py-10 overflow-hidden bg-black/55 backdrop-blur-[2px]">
-          <p className="text-center text-xs md:text-sm font-mono tracking-[0.3em] uppercase text-violet-300/80 mb-4">
-            {site.role} · Saltillo, MX
+        <div className="relative border border-[#27272a] py-10 overflow-hidden bg-black/70 backdrop-blur-[2px]">
+          <p className="text-center text-xs md:text-sm font-mono tracking-[0.3em] uppercase text-violet-300/80 mb-4 px-4">
+            {site.role}
+            <span className="hidden md:inline"> · </span>
+            <br className="md:hidden" />
+            {site.learning}
           </p>
-          <h1 className="mb-3 text-white text-center font-display font-extrabold tracking-tighter text-5xl md:text-[clamp(2rem,8vw,6rem)] leading-none">
+          <h1 className="mb-3 text-white text-center font-display font-extrabold tracking-tighter text-5xl md:text-[clamp(2rem,8vw,5.25rem)] leading-none">
             Fernando<br className="md:hidden" /> Vazquez
           </h1>
           <p className="text-white/60 px-6 text-center text-xs md:text-sm lg:text-lg max-w-xl mx-auto">
             Backend-focused fullstack developer crafting fast, scalable products with Go, TypeScript and the modern web.
           </p>
 
-          <div className="my-8 flex items-center justify-center gap-1"></div>
+          <LarpTitle />
+
+          <HeroPipeline />
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-6">
             <LiquidButton href="#contact">Let&apos;s Talk</LiquidButton>

@@ -84,6 +84,16 @@ export const sectionMath = {
       { tex: String.raw`\nabla f(x, y) = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)`, className: bottom, tilt: floor },
     ],
   },
+  // A detector's tracks, and the statistics of events that arrive at random.
+  activity: {
+    graph: "tracks",
+    graphClass: "w-[1300px] max-w-none left-1/2 -translate-x-1/2 top-0 md:opacity-25!",
+    formulas: [
+      { tex: String.raw`P(N = k) = \frac{(\lambda t)^k}{k!}\, e^{-\lambda t}`, className: left, tilt: leanLeft },
+      { tex: String.raw`H(X) = -\sum_{x} p(x)\,\log_2 p(x)`, className: right, tilt: leanRight },
+      { tex: String.raw`f(t) = \lambda\, e^{-\lambda t}`, className: bottom, tilt: floor },
+    ],
+  },
   achievements: {
     graph: "primes",
     graphClass: "w-[1300px] max-w-none left-1/2 -translate-x-1/2 -top-4 md:opacity-25!",

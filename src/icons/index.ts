@@ -5,6 +5,14 @@ export const icons = {
     viewBox: "0 0 384 512",
     body: "<path d=\"M320 96L128 96c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-146.7L86.6 393.4c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L274.7 96z\"/>",
   },
+  "browser": {
+    viewBox: "0 0 24 24",
+    body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM2 9h20M6 6.5h.01M9 6.5h.01\"/>",
+  },
+  "cloud": {
+    viewBox: "0 0 24 24",
+    body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z\"/>",
+  },
   "down-solid": {
     viewBox: "0 0 24 24",
     body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.5\" d=\"M12 19V5m-7 7l7 7l7-7\"/>",
@@ -16,6 +24,14 @@ export const icons = {
   "envelope-solid": {
     viewBox: "0 0 512 512",
     body: "<path d=\"M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z\"/>",
+  },
+  "git-commit": {
+    viewBox: "0 0 24 24",
+    body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2 12h6m8 0h6M16 12a4 4 0 1 1-8 0a4 4 0 0 1 8 0z\"/>",
+  },
+  "git-pull-request": {
+    viewBox: "0 0 24 24",
+    body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 9v12M9 6a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM18 15V8a2 2 0 0 0-2-2h-3\"/>",
   },
   "github-brands": {
     viewBox: "0 0 24 24",
@@ -40,6 +56,10 @@ export const icons = {
   "play-solid": {
     viewBox: "0 0 24 24",
     body: "<g><rect fill=\"none\" height=\"24\" width=\"24\"/></g><g><path d=\"M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8s3.59-8,8-8s8,3.59,8,8 S16.41,20,12,20z M9.5,16.5l7-4.5l-7-4.5V16.5z\"/></g>",
+  },
+  "server": {
+    viewBox: "0 0 24 24",
+    body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 3h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 13h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM6 7h.01M6 17h.01\"/>",
   },
   "trophy-solid": {
     viewBox: "0 0 576 512",

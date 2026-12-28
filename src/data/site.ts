@@ -3,6 +3,7 @@ import type { IconName } from "@/icons";
 export const site = {
   name: "Fernando Vazquez",
   role: "Fullstack Developer",
+  learning: "Learning AI/ML",
   location: "Saltillo, Coahuila, Mexico",
   email: "fernandovazquez.favm@gmail.com",
   github: "https://github.com/fernandovmedina",
@@ -25,6 +26,7 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#tech-orbit" },
   { label: "Projects", href: "#projects" },
+  { label: "Activity", href: "#activity" },
   { label: "Achievements", href: "#achievements" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
