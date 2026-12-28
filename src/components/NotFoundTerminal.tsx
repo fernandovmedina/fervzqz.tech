@@ -121,7 +121,7 @@ export default function NotFoundTerminal() {
                 <a
                   key={s.cmd}
                   href={s.href}
-                  className="group w-fit whitespace-pre text-gray-300 hover:text-white transition-colors"
+                  className="group w-fit py-1.5 md:py-0 whitespace-pre text-gray-300 hover:text-white transition-colors"
                 >
                   <span className="text-violet-400">{PROMPT}</span> <span className="group-hover:underline underline-offset-4 decoration-violet-400">{s.cmd}</span>
                   <span className="text-gray-600">{`   # ${s.hint}`}</span>

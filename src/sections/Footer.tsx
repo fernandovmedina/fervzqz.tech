@@ -7,8 +7,8 @@ export default function Footer({ base = "" }: { base?: string }) {
 
   return (
     <footer className="border-t border-white/5 bg-[#0c0c0c]">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="text-center md:text-left">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 py-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="text-center lg:text-left">
           <a href={`${base}#top`} className="font-display font-bold text-2xl text-white tracking-tight">
             fervzqz<span className="text-violet-400">.</span>
           </a>
@@ -20,14 +20,14 @@ export default function Footer({ base = "" }: { base?: string }) {
         <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={base + link.href} className="text-sm text-gray-500 hover:text-white transition-colors">
+              <a href={base + link.href} className="inline-block py-1.5 text-sm text-gray-500 hover:text-white transition-colors">
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center">
           {socials.map((social) => (
             <a
               key={social.name}
@@ -35,7 +35,7 @@ export default function Footer({ base = "" }: { base?: string }) {
               target={social.href.startsWith("mailto") ? undefined : "_blank"}
               rel="noreferrer"
               aria-label={social.name}
-              className="text-gray-500 hover:text-violet-300 transition-colors"
+              className="p-3 text-gray-500 hover:text-violet-300 transition-colors"
             >
               <Icon name={social.icon} className="w-5 h-5" />
             </a>

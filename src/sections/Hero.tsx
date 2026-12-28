@@ -7,7 +7,7 @@ import { site, socials } from "@/data/site";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden pb-16">
+    <section id="top" className="relative flex min-h-svh w-full flex-col items-center justify-center overflow-hidden pb-16">
       <LarpTerminals />
 
       <div className="relative z-20 border border-[#27272a] p-2 w-[92%] mx-auto max-w-3xl mt-16" data-reveal="up">
@@ -41,7 +41,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-5">
+          <div className="mt-5 flex items-center justify-center">
             {socials.map((social) => (
               <a
                 key={social.name}
@@ -49,7 +49,7 @@ export default function Hero() {
                 target={social.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noreferrer"
                 aria-label={social.name}
-                className="text-white/50 hover:text-violet-300 transition-colors"
+                className="p-3 text-white/50 hover:text-violet-300 transition-colors"
               >
                 <Icon name={social.icon} className="w-5 h-5" />
               </a>
@@ -61,7 +61,7 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll down"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 hover:text-violet-300 transition-colors animate-bounce"
+        className="absolute bottom-5 p-3 left-1/2 -translate-x-1/2 text-white/40 hover:text-violet-300 transition-colors animate-bounce"
       >
         <Icon name="down-solid" className="w-5 h-5" />
       </a>
