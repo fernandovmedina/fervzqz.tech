@@ -188,8 +188,8 @@ with inventory by material state, productivity metrics, and automated PDF
 reports sent by email.
 }
 \resumeItem{
-Built the \textbf{serverless backend} with \textbf{Supabase Edge Functions}
-that generate PDF reports (jsPDF) and email them automatically through Resend.
+Generated PDF reports in the browser with jsPDF and built the
+\textbf{Supabase Edge Function} that checks the user and emails them through Resend.
 }
 \resumeItem{
 Made multi-step inventory operations \textbf{atomic} with
@@ -223,19 +223,19 @@ access control.
 \resumeSubheading
 {Self-Hosted Hermes AI Agent \& Self-Updating Portfolio}
 {\href{https://github.com/fernandovmedina/jarvis}{GitHub} $|$ \href{https://fervzqz.tech/}{Live Site}}
-{Python, Linux, Docker, GitHub Actions, Cloudflare Tunnel, MCP, Claude Code, Codex}{In Progress}
+{Linux, Docker, Go, PostgreSQL, Cloudflare Tunnel, MCP, Claude Code, Codex}{In Progress}
 \resumeItemListStart
 \resumeItem{
 Deployed a persistent \textbf{Python} AI agent on Fedora Linux (systemd, Telegram gateway,
-scheduled automations) with MCP integrations for GitHub, Supabase, and Google
-Calendar, and \textbf{68 skills} for code review, PR workflows, debugging,
+scheduled automations), connected to GitHub through MCP and to Google
+Workspace, with \textbf{68 skills} for code review, PR workflows, debugging,
 and testing across Claude Code, Codex, and OpenCode.
 }
 \resumeItem{
-Building a portfolio that \textbf{updates itself on every push}: GitHub
-Actions routes events through a \textbf{Cloudflare Tunnel} to the agent,
-keeping the home server free of publicly exposed ports, with services
-containerized in Docker.
+Built a portfolio that \textbf{updates itself on every push}: GitHub webhooks
+travel through a \textbf{Cloudflare Tunnel} to a \textbf{Go} service that removes
+private details and stores the activity in PostgreSQL, containerized in Docker
+with no publicly exposed ports.
 }
 \resumeItemListEnd
 
