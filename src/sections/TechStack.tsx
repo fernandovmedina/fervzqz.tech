@@ -97,14 +97,14 @@ export default function TechStack() {
         </p>
       </div>
 
-      <div className="desktop-orbit hidden md:block" id="stack" ref={stackRef}>
-        <div className="grid md:grid-cols-5 grid-cols-1 h-full min-h-[700px]">
-          <div className="hidden md:flex md:col-span-3 w-full h-full justify-center items-center relative pt-10">
+      <div className="desktop-orbit hidden lg:block" id="stack" ref={stackRef}>
+        <div className="grid grid-cols-5">
+          <div className="orbit-stage col-span-3 flex justify-center items-center relative">
             <div id="play" className={cn("absolute z-10", !paused && "hidden")} onClick={play}>
-              <Icon name="play-solid" className="move-btn w-50 h-50 hover:bg-[#1a0933] rounded-full" />
+              <Icon name="play-solid" className="move-btn w-[12.5em] h-[12.5em] hover:bg-[#1a0933] rounded-full" />
             </div>
             <div id="pause" className={cn("absolute z-10", paused && "hidden")} onClick={pause}>
-              <Icon name="pause-solid" className="move-btn w-50 h-50 hover:bg-[#1a0933] rounded-full" />
+              <Icon name="pause-solid" className="move-btn w-[12.5em] h-[12.5em] hover:bg-[#1a0933] rounded-full" />
             </div>
 
             {rings.map((ring, r) => (
@@ -115,10 +115,10 @@ export default function TechStack() {
                 style={{
                   top: "50%",
                   left: "50%",
-                  width: `${ring.size}rem`,
-                  height: `${ring.size}rem`,
-                  marginTop: `-${ring.size / 2}rem`,
-                  marginLeft: `-${ring.size / 2}rem`,
+                  width: `${ring.size}em`,
+                  height: `${ring.size}em`,
+                  marginTop: `-${ring.size / 2}em`,
+                  marginLeft: `-${ring.size / 2}em`,
                 }}
               >
                 {ring.data.map((tech, i) => {
@@ -131,7 +131,7 @@ export default function TechStack() {
                       alt={tech.icon}
                       className={cn("orbit-icon category-icon", on ? "highlighted" : "dimmed")}
                       style={{
-                        transform: `rotate(${angle}deg) translateY(-${ring.size / 2}rem) rotate(-${angle}deg)`,
+                        transform: `rotate(${angle}deg) translateY(-${ring.size / 2}em) rotate(-${angle}deg)`,
                       }}
                     />
                   );
@@ -149,7 +149,7 @@ export default function TechStack() {
         </div>
       </div>
 
-      <div className="mobile-tech md:hidden px-5 pb-16">
+      <div className="mobile-tech lg:hidden max-w-3xl mx-auto px-5 md:px-8">
         <div className="mobile-filter-scroll">
           {categories.map((cat) => (
             <button

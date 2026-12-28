@@ -25,7 +25,7 @@ export default function Contact() {
         <div className="mt-10 flex flex-col sm:flex-row items-center gap-4" data-reveal="up" data-reveal-delay="0.3">
           <a
             href={`mailto:${site.email}`}
-            className="inline-flex items-center gap-3 h-12 px-8 rounded-full bg-violet-500 text-white text-sm font-semibold hover:bg-violet-400 transition-colors shadow-[0_0_30px_rgba(168,85,247,0.35)]"
+            className="inline-flex items-center gap-2 sm:gap-3 h-12 px-5 sm:px-8 rounded-full bg-violet-500 text-white text-sm font-semibold hover:bg-violet-400 transition-colors shadow-[0_0_30px_rgba(168,85,247,0.35)]"
           >
             <Icon name="envelope-solid" className="w-4 h-4" />
             {site.email}
@@ -48,7 +48,7 @@ export default function Contact() {
               target={social.href.startsWith("mailto") ? undefined : "_blank"}
               rel="noreferrer"
               aria-label={social.name}
-              className="text-white/50 hover:text-violet-300 transition-colors"
+              className="p-2.5 text-white/50 hover:text-violet-300 transition-colors"
             >
               <Icon name={social.icon} className="w-6 h-6" />
             </a>

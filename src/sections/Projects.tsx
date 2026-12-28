@@ -44,7 +44,7 @@ export default function Projects() {
                 href={`/projects/${p.id}`}
                 draggable={false}
                 ref={cardRef(i)}
-                className="stack-card absolute bottom-0 rounded-2xl border-4 border-white/10 overflow-hidden shadow-xl will-change-transform select-none"
+                className="stack-card absolute bottom-0 rounded-2xl border-4 border-white/10 overflow-hidden shadow-xl will-change-transform select-none touch-pan-y"
                 style={size ? { width: `${size.w}px`, height: `${size.h}px` } : undefined}
                 data-index={i}
                 onClick={(e) => {
@@ -75,14 +75,16 @@ export default function Projects() {
 
         {/* Dots */}
         <div className="mt-6 flex items-center justify-center gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {projects.map((p, i) => (
               <button
                 key={p.id}
                 onClick={() => goTo(i)}
-                className={cn("h-2 w-2 rounded-full hover:bg-white/50 transition", i === active ? "bg-white" : "bg-white/30")}
+                className="group flex h-8 w-6 items-center justify-center"
                 aria-label={`Go to ${p.title}`}
-              ></button>
+              >
+                <span className={cn("h-2 w-2 rounded-full group-hover:bg-white/50 transition", i === active ? "bg-white" : "bg-white/30")} />
+              </button>
             ))}
           </div>
         </div>

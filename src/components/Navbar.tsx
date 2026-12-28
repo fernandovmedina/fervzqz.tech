@@ -26,7 +26,7 @@ export default function Navbar({ base = "" }: { base?: string }) {
       )}
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8 h-16">
-        <a href={`${base}#top`} className="font-display font-bold text-xl text-white tracking-tight">
+        <a href={`${base}#top`} className="font-display font-bold text-xl text-white tracking-tight py-2">
           fervzqz<span className="text-violet-400">.</span>
         </a>
 
@@ -48,7 +48,7 @@ export default function Navbar({ base = "" }: { base?: string }) {
         </a>
 
         <button
-          className="lg:hidden text-white p-2"
+          className="lg:hidden text-white p-3 -mr-3"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -59,14 +59,14 @@ export default function Navbar({ base = "" }: { base?: string }) {
         </button>
       </nav>
 
-      <div className={cn("lg:hidden bg-[#0f0f0f]/95 backdrop-blur-md border-b border-white/10", !open && "hidden")}>
-        <ul className="flex flex-col px-6 py-4 gap-4">
+      <div className={cn("lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0f0f0f]/95 backdrop-blur-md border-b border-white/10", !open && "hidden")}>
+        <ul className="flex flex-col px-5 md:px-8 py-2">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={base + link.href}
                 onClick={() => setOpen(false)}
-                className="block text-base font-medium text-gray-300 hover:text-violet-300 transition-colors"
+                className="block py-2.5 text-base font-medium text-gray-300 hover:text-violet-300 transition-colors"
               >
                 {link.label}
               </a>

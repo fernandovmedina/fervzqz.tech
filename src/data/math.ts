@@ -18,8 +18,8 @@ export type SceneName =
 
 // Formulas sit beside the centred headings, where there is room, and in the
 // space under a section. Small screens only keep the one at the bottom.
-const left = "hidden lg:block top-20 left-[5%]";
-const right = "hidden lg:block top-32 right-[5%]";
+const left = "hidden xl:block top-20 left-[5%]";
+const right = "hidden xl:block top-32 right-[5%]";
 const bottom = "bottom-6 left-1/2 -translate-x-1/2";
 // Margins of the narrow Experience column, on wide screens only.
 const sideLeft = "hidden min-[1400px]:block left-[2.5%]";
@@ -36,17 +36,17 @@ export const sectionMath = {
   hero: {
     scenes: [{ name: "spacetime", className: "left-1/2 -translate-x-1/2 -bottom-[14%] w-[1100px] h-[560px] md:w-[1700px] md:h-[760px] opacity-55" }],
     formulas: [
-      { tex: String.raw`G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu}`, className: "top-24 left-[6%]", tilt: leanLeft },
-      { tex: String.raw`i\hbar\,\frac{\partial}{\partial t}\Psi(\mathbf r, t) = \hat H\, \Psi(\mathbf r, t)`, className: "hidden md:block top-28 right-[6%]", tilt: leanRight },
-      { tex: String.raw`ds^2 = g_{\mu\nu}\, dx^\mu dx^\nu`, className: "hidden lg:block top-[46%] left-[5%]", tilt: slopeUp },
-      { tex: String.raw`E^2 = (pc)^2 + (mc^2)^2`, className: "hidden lg:block top-[48%] right-[5%]", tilt: slopeDown },
+      { tex: String.raw`G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu}`, className: "hidden xl:block top-24 left-[3%]", tilt: leanLeft },
+      { tex: String.raw`i\hbar\,\frac{\partial}{\partial t}\Psi(\mathbf r, t) = \hat H\, \Psi(\mathbf r, t)`, className: "hidden xl:block top-28 right-[3%]", tilt: leanRight },
+      { tex: String.raw`ds^2 = g_{\mu\nu}\, dx^\mu dx^\nu`, className: "hidden xl:block top-[46%] left-[5%]", tilt: slopeUp },
+      { tex: String.raw`E^2 = (pc)^2 + (mc^2)^2`, className: "hidden xl:block top-[48%] right-[5%]", tilt: slopeDown },
     ],
   },
   about: {
     scenes: [{ name: "lorenz", className: "w-[900px] h-[720px] -right-56 top-24 opacity-25 md:opacity-55" }],
     formulas: [
       { tex: String.raw`\begin{aligned}\dot x &= \sigma(y - x)\\ \dot y &= x(\rho - z) - y\\ \dot z &= xy - \beta z\end{aligned}`, className: left, tilt: leanLeft },
-      { tex: String.raw`\frac{d^2 x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau} = 0`, className: "hidden lg:block top-20 right-[5%]", tilt: leanRight },
+      { tex: String.raw`\frac{d^2 x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau} = 0`, className: "hidden xl:block top-20 right-[5%]", tilt: leanRight },
       { tex: String.raw`S = \int \mathcal L\,(q, \dot q, t)\, dt, \quad \delta S = 0`, className: bottom, tilt: floor },
     ],
   },
@@ -110,22 +110,22 @@ export const sectionMath = {
     formulas: [
       { tex: String.raw`\sin x = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}\, x^{2n+1}`, className: left, tilt: leanLeft },
       { tex: String.raw`f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}\,(x - a)^n`, className: right, tilt: leanRight },
-      { tex: String.raw`P(x) = |\psi_1 + \psi_2|^2`, className: "hidden lg:block bottom-40 left-[6%]", tilt: slopeUp },
-      { tex: String.raw`\lambda = \frac{h}{p}`, className: "hidden lg:block bottom-40 right-[8%]", tilt: slopeDown },
+      { tex: String.raw`P(x) = |\psi_1 + \psi_2|^2`, className: "hidden xl:block bottom-40 left-[6%]", tilt: slopeUp },
+      { tex: String.raw`\lambda = \frac{h}{p}`, className: "hidden xl:block bottom-40 right-[8%]", tilt: slopeDown },
     ],
   },
   contact: {
     formulas: [
-      { tex: String.raw`\begin{aligned}\nabla\cdot\mathbf E &= \rho/\varepsilon_0\\ \nabla\cdot\mathbf B &= 0\\ \nabla\times\mathbf E &= -\partial_t \mathbf B\\ \nabla\times\mathbf B &= \mu_0\mathbf J + \mu_0\varepsilon_0\,\partial_t\mathbf E\end{aligned}`, className: "hidden lg:block top-[28%] left-[5%]", tilt: leanLeft },
-      { tex: String.raw`\langle x_b | e^{-i\hat H t/\hbar} | x_a \rangle = \int \mathcal D x\; e^{iS[x]/\hbar}`, className: "hidden lg:block top-[24%] right-[4%]", tilt: leanRight },
-      { tex: String.raw`\left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}`, className: "hidden lg:block top-[50%] right-[5%]", tilt: slopeDown },
+      { tex: String.raw`\begin{aligned}\nabla\cdot\mathbf E &= \rho/\varepsilon_0\\ \nabla\cdot\mathbf B &= 0\\ \nabla\times\mathbf E &= -\partial_t \mathbf B\\ \nabla\times\mathbf B &= \mu_0\mathbf J + \mu_0\varepsilon_0\,\partial_t\mathbf E\end{aligned}`, className: "hidden xl:block top-[28%] left-[5%]", tilt: leanLeft },
+      { tex: String.raw`\langle x_b | e^{-i\hat H t/\hbar} | x_a \rangle = \int \mathcal D x\; e^{iS[x]/\hbar}`, className: "hidden xl:block top-[24%] right-[4%]", tilt: leanRight },
+      { tex: String.raw`\left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} + \frac{\Lambda c^2}{3}`, className: "hidden xl:block top-[50%] right-[5%]", tilt: slopeDown },
     ],
   },
   notFound: {
     scenes: [{ name: "blackhole", className: "w-[1000px] h-[760px] md:w-[1900px] md:h-[1100px] left-1/2 -translate-x-1/2 top-16 md:top-0 opacity-35 md:opacity-60" }],
     formulas: [
-      { tex: String.raw`r_s = \frac{2GM}{c^2}`, className: "hidden lg:block top-28 left-[7%]", tilt: leanLeft },
-      { tex: String.raw`T_H = \frac{\hbar c^3}{8\pi G M k_B}`, className: "hidden lg:block top-28 right-[7%]", tilt: leanRight },
+      { tex: String.raw`r_s = \frac{2GM}{c^2}`, className: "hidden xl:block top-28 left-[7%]", tilt: leanLeft },
+      { tex: String.raw`T_H = \frac{\hbar c^3}{8\pi G M k_B}`, className: "hidden xl:block top-28 right-[7%]", tilt: leanRight },
       { tex: String.raw`\lim_{x \to 0^+} \frac{1}{x} = \infty`, className: "hidden min-[1400px]:block top-[52%] left-[5%]", tilt: slopeUp },
       { tex: String.raw`\text{page} \in \varnothing`, className: "hidden min-[1400px]:block top-[54%] right-[7%]", tilt: slopeDown },
     ],
