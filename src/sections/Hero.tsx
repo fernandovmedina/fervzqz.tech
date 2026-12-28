@@ -24,6 +24,10 @@ export default function Hero() {
           <p className="text-white/60 px-6 text-center text-xs md:text-sm lg:text-lg max-w-xl mx-auto">
             Backend-focused fullstack developer crafting fast, scalable products with Go, TypeScript and the modern web.
           </p>
+          <p className="mt-2 text-white/60 px-6 text-center text-xs md:text-sm max-w-xl mx-auto">
+            <span className="text-violet-300">Self-taught</span> in programming, technology, math, physics and science in
+            general.
+          </p>
 
           <LarpTitle />
 
