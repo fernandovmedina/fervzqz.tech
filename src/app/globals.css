@@ -78,14 +78,20 @@ body {
   }
 }
 
-/* Tech stack orbit (TechStack.tsx) */
+/* Tech stack orbit (TechStack.tsx). Rings and icons are sized in em, so the
+   font size scales them all: 51em (outer ring plus icons) fit in its 60vw column. */
+.orbit-stage {
+  font-size: min(1rem, 60vw / 53);
+  min-height: 53em;
+}
+
 .orbit-icon {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 3rem;
-  height: 3rem;
-  margin: -1.5rem;
+  width: 3em;
+  height: 3em;
+  margin: -1.5em;
   transform-origin: center;
   transition: filter 0.3s, opacity 0.3s;
   opacity: 0;
@@ -109,7 +115,7 @@ body {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 0.4rem 0.85rem;
+  padding: 0.75rem 0.95rem;
   border-radius: 999px;
   border: 1.5px solid rgba(255,255,255,0.1);
   background: rgba(255,255,255,0.04);
