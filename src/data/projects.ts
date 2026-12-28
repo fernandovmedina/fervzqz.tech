@@ -15,7 +15,7 @@ export const projects: Project[] = [
     title: "ALRA ERP",
     description: "QR-based traceability PWA for a plastic recycling plant",
     longDescription:
-      "Follows every material lot from receiving through grinding, pelletizing and sale or customer return, with inventory by material state, productivity metrics and automated PDF reports sent by email. A serverless backend on Supabase Edge Functions generates the reports with jsPDF and sends them through Resend. Multi-step inventory operations are atomic via PostgreSQL RPC functions, role-based access is enforced with Row Level Security, and the app was migrated from Expo/React Native to a Next.js PWA with a dependency-free QR generator and camera scanning — backward-compatible with labels already printed on the plant floor.",
+      "Follows every material lot from receiving through grinding, pelletizing and sale or customer return, with inventory by material state, productivity metrics and automated PDF reports sent by email. The browser generates the reports with jsPDF, and a Supabase Edge Function sends them through Resend. Multi-step inventory operations are atomic via PostgreSQL RPC functions, role-based access is enforced with Row Level Security, and the app was migrated from Expo/React Native to a Next.js PWA with a dependency-free QR generator and camera scanning — backward-compatible with labels already printed on the plant floor.",
     image: "/projects/alra-plastic.svg",
     tag: "Client · Production",
     tech: ["Next.js 16", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Edge Functions", "Resend", "jsPDF"],
@@ -35,10 +35,10 @@ export const projects: Project[] = [
     title: "Hermes AI Agent",
     description: "Self-hosted AI agent & a portfolio that updates itself",
     longDescription:
-      "A persistent AI agent on Fedora Linux (systemd, Telegram gateway, scheduled automations) with MCP integrations for GitHub, Supabase and Google Calendar, and 68 skills for code review, PR workflows, debugging and testing across Claude Code, Codex and OpenCode. It powers this portfolio, which updates itself on every push: GitHub Actions routes events through a Cloudflare Tunnel to the agent, so the home server exposes no public ports, with services containerized in Docker.",
+      "A persistent AI agent on Fedora Linux (systemd, Telegram gateway, scheduled automations) connected to GitHub through MCP and to Google Workspace, with 68 skills for code review, PR workflows, debugging and testing across Claude Code, Codex and OpenCode. The same server keeps this portfolio up to date on every push: GitHub webhooks travel through a Cloudflare Tunnel to a Go service that removes private details and stores the activity in PostgreSQL. It runs in Docker and the server exposes no public ports.",
     image: "/projects/hermes-agent.svg",
     tag: "AI · In Progress",
-    tech: ["Python", "Linux", "Docker", "GitHub Actions", "Cloudflare Tunnel", "MCP", "Claude Code", "Codex"],
+    tech: ["Python", "Linux", "Docker", "Go", "PostgreSQL", "Cloudflare Tunnel", "MCP", "Claude Code", "Codex"],
     href: "https://github.com/fernandovmedina/jarvis",
   },
   {
@@ -55,12 +55,12 @@ export const projects: Project[] = [
   {
     id: "netflix-clone",
     title: "Streaming Platform",
-    description: "Service-oriented streaming platform with a Go auth gateway",
+    description: "Streaming platform with a Next.js frontend and a Go backend being rewritten",
     longDescription:
-      "Streaming platform built from scratch: a Go authentication gateway (JWT validation, middleware, protected reverse proxying) in front of Go services behind an NGINX load balancer, a relational PostgreSQL schema for catalog, favorites and per-user watch progress, ML-powered recommendations and a hand-crafted Next.js + Tailwind frontend.",
+      "Streaming platform built from scratch. The first version had a Go authentication gateway (JWT validation, middleware, protected reverse proxying) in front of Go services behind an NGINX load balancer, workers that converted uploads to HLS, and a PostgreSQL schema for catalog, favorites and per-user watch progress. That backend is now being rewritten, so the hand-crafted Next.js + Tailwind frontend currently runs on placeholder data.",
     image: "/projects/netflix-clone.svg",
-    tag: "Fullstack · ML",
-    tech: ["Next.js", "TypeScript", "Go", "NGINX", "Docker", "PostgreSQL", "Supabase"],
+    tag: "Fullstack · In Progress",
+    tech: ["Next.js", "TypeScript", "Go", "NGINX", "Docker", "PostgreSQL", "HLS"],
     href: "https://github.com/fernandovmedina/netflix-clone",
   },
   {
@@ -68,10 +68,10 @@ export const projects: Project[] = [
     title: "X-Ray Diagnosis",
     description: "ML model that detects diseases from chest x-ray images",
     longDescription:
-      "Medical web app where a doctor uploads an x-ray image and a machine-learning model classifies the disease. Trained with scikit-learn on top of pandas/NumPy pipelines, served through a FastAPI backend with a Next.js frontend.",
+      "Medical web app where a doctor chooses an x-ray image and a machine-learning model classifies it as COVID, edema, tuberculosis or normal. The model was trained with Teachable Machine and runs in the browser with TensorFlow.js, so the image never leaves the device. A Next.js API route then asks a language model for general recommendations, and Supabase handles sign-in.",
     image: "/projects/xray-diagnosis.svg",
     tag: "Machine Learning",
-    tech: ["Python", "scikit-learn", "FastAPI", "Next.js", "pandas"],
+    tech: ["Next.js", "TypeScript", "TensorFlow.js", "Teachable Machine", "Supabase", "OpenRouter"],
     href: "https://github.com/fernandovmedina/school-doctor-project",
   },
   {
@@ -79,10 +79,10 @@ export const projects: Project[] = [
     title: "Car Advisor",
     description: "ML model that tells you if a used car is worth buying",
     longDescription:
-      "The user enters the details of a used car and a machine-learning model predicts whether it is a good buy. Built with a FastAPI backend running scikit-learn models and a Next.js frontend.",
+      "The user enters the details of a used car and a machine-learning model predicts whether it is a good buy. Built with a FastAPI backend running a scikit-learn random forest and an Astro frontend.",
     image: "/projects/car-advisor.svg",
     tag: "Machine Learning",
-    tech: ["Python", "FastAPI", "scikit-learn", "Next.js", "NumPy"],
+    tech: ["Python", "FastAPI", "scikit-learn", "Astro", "NumPy"],
     href: "https://github.com/fernandovmedina/pdatascience",
   },
   {

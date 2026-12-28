@@ -304,3 +304,11 @@ body {
     animation: none;
   }
 }
+
+/* Architecture diagrams (ArchitectureDiagram.tsx). They shrink to fit until the
+   text would be hard to read, and from there they scroll sideways. */
+.architecture-diagram svg {
+  display: block;
+  margin-inline: auto;
+  min-width: var(--min-width);
+}

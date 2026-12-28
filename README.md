@@ -105,6 +105,16 @@ repositories before storing anything.
   `/api/activity` for newer entries while the tab is visible.
 - Set `ACTIVITY_API_URL` to use another API, for example in local tests.
 
+### Architecture diagrams
+
+Project pages show the first Mermaid diagram of the `ARCHITECTURE.md` in the
+project's repository, with the text above it as the introduction.
+
+- `src/lib/architecture.ts` reads the file at most once an hour, so a change in
+  the repository reaches the site without a deploy. Without a file, or if GitHub
+  is down, the page has no such section.
+- Projects with private code keep their diagram in `src/data/architecture.ts`.
+
 ### Mathematical backgrounds
 
 - `src/data/math.ts` sets the figures and formulas (LaTeX, rendered with KaTeX
