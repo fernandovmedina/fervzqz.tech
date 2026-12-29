@@ -110,6 +110,17 @@ export default function Projects() {
             >
               Open project
             </Link>
+            {project.site && (
+              <a
+                href={project.site}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-violet-200 transition-colors"
+              >
+                Visit site
+                <Icon name="arrow-up-right-solid" className="w-3.5 h-3.5" />
+              </a>
+            )}
             {project.href && (
               <a
                 href={project.href}

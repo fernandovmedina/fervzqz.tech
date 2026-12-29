@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#041225"/>
+      <stop offset="1" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.75" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#3b9eff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#3b9eff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <path d="M565 90 L500 125 L470 195 L515 215 L530 185 L530 310 L690 310 L690 185 L705 215 L750 195 L720 125 L655 90 C645 118 575 118 565 90Z"
+    fill="#3b9eff" fill-opacity="0.9" stroke="#3b9eff" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="562" y="148" width="96" height="96" fill="none" stroke="#041225" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M594 172 L572 196 L594 220 M626 172 L648 196 L626 220" fill="none" stroke="#041225" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

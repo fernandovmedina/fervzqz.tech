@@ -146,6 +146,26 @@ export const projectMath: Record<string, ProjectMath> = {
     tex: String.raw`\begin{aligned}a &= \sin^2\tfrac{\Delta\varphi}{2} + \cos\varphi_1\cos\varphi_2\sin^2\tfrac{\Delta\lambda}{2}\\ d &= 2R\arcsin\sqrt{a}\end{aligned}`,
     note: "Haversine formula: the distance between two GPS positions.",
   },
+  storix: {
+    scene: "spacetime",
+    tex: String.raw`C = \alpha\,F + (1 - \alpha)\,B`,
+    note: "Alpha compositing: how a logo F is layered over the photo B of a garment.",
+  },
+  "tax-fraud-detection": {
+    scene: "lorenz",
+    tex: String.raw`\operatorname{tr}(A^k) = \sum_{i} (A^k)_{ii}`,
+    note: "Closed walks of length k in a graph: money that returns to the account it left.",
+  },
+  klientra: {
+    graph: "taylor",
+    tex: String.raw`R_n = T - \sum_{k=1}^{n} p_k`,
+    note: "The remainder of a sum: what a client still owes after n payments.",
+  },
+  "portfolio-site": {
+    scene: "orbits",
+    tex: String.raw`T^2 = \frac{4\pi^2}{GM}\, a^3`,
+    note: "Kepler's third law: wider orbits take longer, like the rings of the tech stack.",
+  },
   "hermes-agent": {
     graph: "tracks",
     tex: String.raw`r = \frac{p}{|q|\,B}`,

@@ -86,8 +86,8 @@ change. Its keys are the project ids from `src/data/projects.ts`:
   nothing new is important enough to list.
 - For a merged pull request, add `"pr": 12` and use the hash of its merge commit.
 - Order does not matter: the page sorts by date.
-- Everything here is public. Leave out private repositories; a project without
-  commits says that its code is private.
+- Everything here is public. Leave out private repositories; a project with
+  no commits and no `href` says that its code is private.
 
 `src/lib/commits.ts` checks the file, so a wrong id, hash, date or count fails
 `pnpm build` instead of reaching the site.
