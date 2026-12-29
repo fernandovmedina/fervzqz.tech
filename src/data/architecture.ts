@@ -74,4 +74,102 @@ export const privateArchitecture: Record<string, { intro: string; diagram: strin
   pdf --> mail
   next -->|session| auth`,
   },
+  storix: {
+    intro: "The storefront and the admin panel share one Supabase project. Database rules decide what each user can read or change, while checkout, payment confirmation and shipping quotes run on the server.",
+    diagram: `flowchart LR
+  subgraph browser["Visitor's browser"]
+    shop["Shop and<br/>product page"]
+    designer["Logo designer<br/>color, size, position"]
+    cart[("Cart")]
+  end
+
+  subgraph next["Next.js server"]
+    host["Storefront<br/>and admin"]
+    checkout["Checkout"]
+    webhook["Payment webhook<br/>checks signature"]
+    quote["Shipping quotes"]
+  end
+
+  subgraph supabase["Supabase"]
+    db[("PostgreSQL<br/>Row Level Security")]
+    auth["Auth"]
+    storage[("Storage<br/>logos")]
+  end
+
+  photos["Garment photos<br/>processed at build"]
+  pay["Mercado Pago"]
+  ship["Skydropx"]
+
+  photos --> designer
+  shop --> designer
+  designer --> cart
+  shop --> host
+  shop -->|sign in| auth
+  shop --> quote
+  cart -->|pay| checkout
+  host -->|public catalog| db
+  host --> storage
+  checkout --> db
+  checkout --> pay
+  pay -->|notifies| webhook
+  webhook -->|confirms payment| db
+  quote --> ship`,
+  },
+  "tax-fraud-detection": {
+    intro: "A FastAPI backend runs the rule-based fraud engine, and a Next.js dashboard uploads the data, shows the progress and presents the case file. The chatbot is a separate service.",
+    diagram: `flowchart LR
+  gen["Data generator<br/>synthetic CSV files"]
+
+  subgraph browser["Auditor's browser"]
+    web["Dashboard<br/>Next.js"]
+    trail["Case file and<br/>money-trail graph"]
+    chat["Chatbot"]
+  end
+
+  subgraph backend["Backend"]
+    api["REST API<br/>FastAPI"]
+    engine["Fraud engine<br/>24 SQL detectors"]
+    report["HTML report"]
+  end
+
+  db[("PostgreSQL<br/>records and results")]
+
+  subgraph assistant["Chatbot service"]
+    rag["Document search<br/>ChromaDB"]
+    llm["Local LLM<br/>Ollama"]
+  end
+
+  gen -->|test data| web
+  web -->|upload and start| api
+  api -.->|live progress| web
+  web --> trail
+  api --> engine
+  engine <--> db
+  engine --> report
+  chat --> rag
+  rag --> llm`,
+  },
+  klientra: {
+    intro: "The whole app is a set of static files. The interface reads and writes one database on the phone, and a service worker generated at build time keeps it working without a network.",
+    diagram: `flowchart LR
+  subgraph build["Build time"]
+    files["Static export<br/>HTML, JS and CSS"]
+    swgen["Service worker<br/>generator"]
+  end
+
+  host["Static host"]
+
+  subgraph phone["Phone browser"]
+    sw["Service worker<br/>cached app shell"]
+    ui["Client list and forms<br/>React"]
+    idb[("IndexedDB<br/>clients and payments")]
+  end
+
+  files -->|lists and hashes files| swgen
+  files --> host
+  swgen --> host
+  host -->|first visit and updates| sw
+  sw -.->|works offline| ui
+  ui <-->|one transaction per change| idb`,
+  },
 };

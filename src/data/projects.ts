@@ -6,7 +6,10 @@ export type Project = {
   image: string;
   tag: string;
   tech: string[];
+  /** Repository on GitHub, only when it is public. */
   href?: string;
+  /** Live site that anyone can open. */
+  site?: string;
 };
 
 export const projects: Project[] = [
@@ -31,6 +34,17 @@ export const projects: Project[] = [
     tech: ["Next.js 16", "Server Actions", "React 19", "TypeScript", "Supabase", "PostgreSQL", "IndexedDB", "Leaflet"],
   },
   {
+    id: "storix",
+    title: "Storix",
+    description: "Tech apparel store where the print is drawn live on real garment photos",
+    longDescription:
+      "Online store by Neurovix for t-shirts and hoodies printed with programming-language and tool logos. The product page draws the chosen logo on top of a real photo of the garment, so customers can change its color, size and position before adding it to the cart. A server-side checkout creates the payment with Mercado Pago, a signed webhook confirms it, and shipping quotes come from a courier API. The storefront is live in English and Spanish, and the admin panel is still in development.",
+    image: "/projects/storix.svg",
+    tag: "Product · In Progress",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Supabase", "Mercado Pago", "Skydropx", "sharp"],
+    site: "https://store.neurovix.app",
+  },
+  {
     id: "hermes-agent",
     title: "Hermes AI Agent",
     description: "Self-hosted AI agent & a portfolio that updates itself",
@@ -51,6 +65,26 @@ export const projects: Project[] = [
     tag: "Product · Startup",
     tech: ["Flutter", "Next.js", "Supabase", "Stripe"],
     href: "https://github.com/neurovix/tindertec-flutter",
+  },
+  {
+    id: "tax-fraud-detection",
+    title: "Invoice Fraud Auditor",
+    description: "Hackathon prototype that audits accounting records for invoice fraud",
+    longDescription:
+      "Built by a team of four at HackMTY 2026 for the Infosys challenge. An auditor uploads a company's accounting tables as CSV files and follows the analysis live. The result is a case file where every finding cites the records that prove it, with a graph of the money trail and the leads that were examined and declined. Detection is rule-based, with 24 SQL detectors for schemes such as kickbacks and round-tripping. A language model is only used in the chatbot that answers questions about the documents.",
+    image: "/projects/tax-fraud-detection.svg",
+    tag: "Fullstack · Hackathon",
+    tech: ["Next.js 16", "TypeScript", "React Flow", "Python", "FastAPI", "PostgreSQL", "LangChain", "Ollama", "ChromaDB"],
+  },
+  {
+    id: "klientra",
+    title: "Klientra",
+    description: "Offline app in Spanish for the Mexican market to track what clients owe",
+    longDescription:
+      "Replaces the credit notebook of people who sell on credit and collect in installments: add a client with the total owed, record each payment and see what is left. It is a PWA that runs entirely in the browser, with no account, server or analytics, and every record stays on the phone. The balance is never stored, it is always the total minus the payments, and each change is a single IndexedDB transaction, so two quick taps cannot overwrite each other. Playwright tests shut the server down to prove that it works offline.",
+    image: "/projects/klientra.svg",
+    tag: "Product · In Progress",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "IndexedDB", "Service Worker", "Playwright", "GitHub Actions"],
   },
   {
     id: "netflix-clone",
@@ -84,6 +118,17 @@ export const projects: Project[] = [
     tag: "Machine Learning",
     tech: ["Python", "FastAPI", "scikit-learn", "Astro", "NumPy"],
     href: "https://github.com/fernandovmedina/pdatascience",
+  },
+  {
+    id: "portfolio-site",
+    title: "fervzqz.tech",
+    description: "This portfolio, with project pages and a live activity feed",
+    longDescription:
+      "The site you are reading. Each project has its own page, with an architecture diagram read from the ARCHITECTURE.md of its repository, so a change in the documentation arrives without a deploy. The list of important commits is checked during the build, and a wrong project id, hash or date stops it before production. The 3D figures are computed from their equations and only drawn while on screen, and visitors who prefer reduced motion get a still frame.",
+    image: "/projects/portfolio-site.svg",
+    tag: "Fullstack · Production",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "GSAP", "three.js", "Mermaid", "KaTeX", "Vercel"],
+    href: "https://github.com/fernandovmedina/fervzqz.tech",
   },
   {
     id: "logic-exercises",

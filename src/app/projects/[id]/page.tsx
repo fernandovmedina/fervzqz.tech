@@ -78,6 +78,17 @@ export default async function ProjectPage({ params }: Props) {
             <p className="mt-5 max-w-xl text-lg md:text-xl text-gray-200">{project.description}</p>
             <p className="mt-3 text-sm text-violet-300">{project.tag}</p>
 
+            {project.site && (
+              <a
+                href={project.site}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 mr-4 inline-flex items-center gap-2.5 h-12 px-7 rounded-full text-sm font-semibold text-white bg-violet-600 hover:bg-violet-500 transition-colors"
+              >
+                Visit site
+                <Icon name="arrow-up-right-solid" className="w-3.5 h-3.5" />
+              </a>
+            )}
             {project.href && (
               <a
                 href={project.href}
@@ -149,7 +160,9 @@ export default async function ProjectPage({ params }: Props) {
 
             {commits.length === 0 ? (
               <p className="mt-5 max-w-xl text-gray-400 leading-relaxed">
-                The code of this project is private, so its commits are not listed here.
+                {project.href
+                  ? "The important commits of this project have not been selected yet."
+                  : "The code of this project is private, so its commits are not listed here."}
               </p>
             ) : (
               <>

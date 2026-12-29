@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a24"/>
+      <stop offset="1" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.75" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <g fill="none" stroke="#6366f1" stroke-opacity="0.6" stroke-width="4">
+    <path d="M600 105 L675 160 L646 248 L554 248 L525 160 Z"/>
+  </g>
+  <g fill="#0f0f24" stroke="#6366f1" stroke-width="5">
+    <circle cx="600" cy="105" r="19"/>
+    <circle cx="675" cy="160" r="19"/>
+    <circle cx="554" cy="248" r="19"/>
+    <circle cx="525" cy="160" r="19"/>
+  </g>
+  <circle cx="646" cy="248" r="19" fill="#6366f1"/>
+  <circle cx="646" cy="248" r="48" fill="#6366f1" fill-opacity="0.14" stroke="#a5b4fc" stroke-width="8"/>
+  <path d="M681 283 L728 330" stroke="#a5b4fc" stroke-width="15" stroke-linecap="round"/>
+</svg>
