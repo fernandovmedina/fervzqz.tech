@@ -32,6 +32,11 @@ export default function About() {
             and building a backend from zero.
           </p>
           <p>
+            I work with <span className="text-violet-300">AI coding agents</span> like Claude Code and Codex as part of my
+            daily workflow: planning features, writing and refactoring code, debugging and testing. I review what they
+            produce, and the architecture decisions stay mine.
+          </p>
+          <p>
             Beyond client work, I run my own software studio — <span className="text-white font-semibold">Neurovix</span> —
             building ERPs, offline-first PWAs and AI automations for real companies in northern Mexico. Most
             recently I built internal SEO tooling at <span className="text-white font-semibold">Justia</span> while

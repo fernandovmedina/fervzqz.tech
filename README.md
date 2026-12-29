@@ -52,10 +52,12 @@ automatically from the data. Available categories:
 - Backend Stack
 - Mobile Stack
 - DevOps Stack
+- AI Agents
 - Daily Tools
 
 To add a technology, add an entry with its icon and categories to the relevant
-array (`frameworks`, `languages`, `cloudInfra`, or `tools`) in `stack.ts`.
+array (`frameworks`, `languages`, `cloudInfra`, or `tools`) in `stack.ts`. Icons come
+from skillicons.dev; for anything it lacks, put an SVG in `public/stack/` and set `src`.
 
 ### Important commits
 
