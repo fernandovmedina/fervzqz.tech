@@ -1,43 +1,5 @@
-"use client";
-
-// The hero pretends to be far more senior than it is, and admits it at the end.
-// LarpTitle goes through fake job titles once; LarpTerminals are the two fake
-// sessions beside the panel, revealed line by line with CSS (globals.css).
-import { useEffect, useState } from "react";
-
-const titles = [
-  "10x staff engineer",
-  "Linux kernel maintainer",
-  "quant at a secret hedge fund",
-  "AGI researcher (stealth)",
-  "guy who understood the paper",
-  "CTO of 14 startups",
-  "a CS student with a nice font",
-];
-
-export function LarpTitle() {
-  const [index, setIndex] = useState(0);
-  const last = index === titles.length - 1;
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIndex(titles.length - 1);
-      return;
-    }
-    const timer = setInterval(() => setIndex((i) => Math.min(i + 1, titles.length - 1)), 1600);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <p className="mt-4 px-4 text-center font-mono text-xs text-white/60 md:text-sm">
-      {last ? "actually " : "larping as "}
-      <span key={index} className="larp-swap inline-block text-violet-300">
-        {titles[index]}
-      </span>
-    </p>
-  );
-}
-
+// The hero pretends to be far more senior than it is. LarpTerminals are the two
+// fake sessions beside the panel, revealed line by line with CSS (globals.css).
 type Line = [kind: "cmd" | "out" | "ok" | "err", text: string];
 
 const sessions: { title: string; side: string; lines: Line[] }[] = [

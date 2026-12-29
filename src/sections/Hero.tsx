@@ -1,6 +1,6 @@
 import LiquidButton from "@/components/LiquidButton";
 import GlassFilter from "@/components/GlassFilter";
-import { LarpTerminals, LarpTitle } from "@/components/HeroLarp";
+import { LarpTerminals } from "@/components/HeroLarp";
 import HeroPipeline from "@/components/HeroPipeline";
 import Icon from "@/components/Icon";
 import { site, socials } from "@/data/site";
@@ -28,8 +28,6 @@ export default function Hero() {
             <span className="text-violet-300">Self-taught</span> in programming, technology, math, physics and science in
             general.
           </p>
-
-          <LarpTitle />
 
           <HeroPipeline />
 

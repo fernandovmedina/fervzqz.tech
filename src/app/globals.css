@@ -276,13 +276,9 @@ body {
   }
 }
 
-/* Fake sessions and job titles of the hero (HeroLarp.tsx) */
+/* Fake sessions of the hero (HeroLarp.tsx) */
 .larp-line {
   animation: larp-line 0.15s ease-out calc(0.6s + var(--line) * 0.9s) backwards;
-}
-
-.larp-swap {
-  animation: larp-swap 0.3s ease-out;
 }
 
 @keyframes larp-line {
@@ -291,16 +287,8 @@ body {
   }
 }
 
-@keyframes larp-swap {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .larp-line,
-  .larp-swap {
+  .larp-line {
     animation: none;
   }
 }
