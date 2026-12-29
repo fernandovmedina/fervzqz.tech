@@ -1,4 +1,13 @@
-export const cloudInfra = [
+export type Tech = {
+  /** skillicons.dev id, or any unique name when `src` is set. */
+  icon: string;
+  categories: string[];
+  /** Local icon, for technologies skillicons.dev doesn't have. */
+  src?: string;
+  label?: string;
+};
+
+export const cloudInfra: Tech[] = [
   { icon: "docker", categories: ["My Stack", "DevOps Stack"] },
   { icon: "linux", categories: ["My Stack", "DevOps Stack"] },
   { icon: "vercel", categories: ["DevOps Stack"] },
@@ -9,7 +18,7 @@ export const cloudInfra = [
   { icon: "githubactions", categories: ["DevOps Stack"] },
 ];
 
-export const frameworks = [
+export const frameworks: Tech[] = [
   { icon: "react", categories: ["My Stack", "Frontend Stack"] },
   { icon: "nextjs", categories: ["My Stack", "Frontend Stack"] },
   { icon: "astro", categories: ["My Stack", "Frontend Stack"] },
@@ -29,7 +38,7 @@ export const frameworks = [
   { icon: "postman", categories: ["Backend Stack"] },
 ];
 
-export const languages = [
+export const languages: Tech[] = [
   {
     icon: "ts",
     categories: ["My Stack", "Frontend Stack", "Backend Stack"],
@@ -68,9 +77,13 @@ export const languages = [
   },
 ];
 
-export const tools = [
+export const tools: Tech[] = [
   { icon: "vscode", categories: ["Daily Tools"] },
   { icon: "github", categories: ["Daily Tools", "My Stack", "DevOps Stack"] },
   { icon: "git", categories: ["Daily Tools", "My Stack", "DevOps Stack"] },
   { icon: "postman", categories: ["Daily Tools", "Backend Stack"] },
+  { icon: "claude-code", label: "Claude Code", src: "/stack/claude-code.svg", categories: ["AI Agents", "Daily Tools", "My Stack"] },
+  { icon: "codex", label: "Codex", src: "/stack/codex.svg", categories: ["AI Agents"] },
+  { icon: "opencode", label: "OpenCode", src: "/stack/opencode.svg", categories: ["AI Agents"] },
+  { icon: "mcp", label: "Model Context Protocol", src: "/stack/mcp.svg", categories: ["AI Agents"] },
 ];

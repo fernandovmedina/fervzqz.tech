@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { frameworks, languages, cloudInfra, tools } from "@/data/stack";
+import { frameworks, languages, cloudInfra, tools, type Tech } from "@/data/stack";
 import BallButton from "@/components/BallButton";
 import Icon from "@/components/Icon";
 import { cn } from "@/lib/cn";
@@ -25,12 +25,15 @@ const CATEGORY_ORDER = [
   "Backend Stack",
   "Mobile Stack",
   "DevOps Stack",
+  "AI Agents",
   "Daily Tools",
 ];
 
 const present = new Set(allTech.flatMap((t) => t.categories));
 
 const categories = ["All", ...CATEGORY_ORDER.filter((c) => present.has(c))];
+
+const iconSrc = (tech: Tech) => tech.src ?? `https://skillicons.dev/icons?i=${tech.icon}`;
 
 const matches = (techCategories: string[], cat: string) => cat === "All" || techCategories.includes(cat);
 
@@ -127,8 +130,8 @@ export default function TechStack() {
                   return (
                     <img
                       key={tech.icon}
-                      src={`https://skillicons.dev/icons?i=${tech.icon}`}
-                      alt={tech.icon}
+                      src={iconSrc(tech)}
+                      alt={tech.label ?? tech.icon}
                       className={cn("orbit-icon category-icon", on ? "highlighted" : "dimmed")}
                       style={{
                         transform: `rotate(${angle}deg) translateY(-${ring.size / 2}em) rotate(-${angle}deg)`,
@@ -170,11 +173,11 @@ export default function TechStack() {
                 "mobile-icon-item",
                 matches(tech.categories, mobileCat) ? "mobile-active" : "mobile-hidden",
               )}
-              title={tech.icon}
+              title={tech.label ?? tech.icon}
             >
               <img
-                src={`https://skillicons.dev/icons?i=${tech.icon}`}
-                alt={tech.icon}
+                src={iconSrc(tech)}
+                alt={tech.label ?? tech.icon}
                 className="mobile-icon-img"
                 loading="lazy"
               />
